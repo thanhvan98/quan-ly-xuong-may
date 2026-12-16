@@ -535,8 +535,8 @@
     // =========================================================================
     // 1. CONSTANTS, VERSIONING & STORAGE KEYS (100% ISOLATED)
     // =========================================================================
-    const APP_VERSION = 'v1.0.3';
-    const APP_CHANGELOG = 'Sửa triệt để lỗi đồng bộ Firebase khi xóa dữ liệu mẫu (mảng rỗng) và đảm bảo mọi máy mở lên đều tự động nhận đúng dữ liệu mới nhất theo thời gian thực.';
+    const APP_VERSION = 'v1.0.4';
+    const APP_CHANGELOG = 'Sửa triệt để lỗi Micro không hiện chữ trên iPhone — nâng cấp Mic chuẩn Office Pro nhảy chữ trực tiếp theo từng tiếng nói và không bị xóa trắng khi dừng.';
     const DEFAULT_FIREBASE_URL = 'https://xuongmay-9a517-default-rtdb.asia-southeast1.firebasedatabase.app';
     const STORAGE_KEY_DATA = 'xuongmay_pro_data_v1';
     const STORAGE_KEY_THEME = 'xuongmay_pro_theme_v1';
@@ -733,6 +733,7 @@
     let payrollSubTab = 'tailors';
     let payrollMonth = todayISO().slice(0, 7);
     let aiChatHistory = [];
+    let aiQuickDraft = '';
     let aiPendingImageBase64 = null;
     let speechRec = null;
     let isRecording = false;
@@ -1781,7 +1782,7 @@
 
           <!-- Quick Entry Box (Zalo / Voice / Image) -->
           <div class="clearable-wrap textarea-wrap mb-2.5">
-            <textarea id="aiQuickInput" rows="3" placeholder="Dán tin nhắn Zalo, bấm Mic đọc, hoặc chọn ảnh sổ tay...&#10;VD: Cắt mẫu Pijama gấu 15 cây vải NCC Tuấn ra 800 bộ, giao cô Lan 200 bộ nợ con gấu. Duy mua 5kg thun." class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3 text-sm focus:outline-none focus:border-blue-500"></textarea>
+            <textarea id="aiQuickInput" rows="3" oninput="aiQuickDraft=this.value" placeholder="Dán tin nhắn Zalo, bấm Mic đọc, hoặc chọn ảnh sổ tay...&#10;VD: Cắt mẫu Pijama gấu 15 cây vải NCC Tuấn ra 800 bộ, giao cô Lan 200 bộ nợ con gấu. Duy mua 5kg thun." class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3 text-sm focus:outline-none focus:border-blue-500">${escHtml(aiQuickDraft)}</textarea>
             <button type="button" class="clear-btn" aria-label="Xóa nội dung">✕</button>
           </div>
 
@@ -3154,39 +3155,101 @@
       return JSON.stringify(summary);
     }
 
-    // Voice Input (iOS Safari Safe)
+    // Voice Input (Office Pro Live-Typing iOS-Safe Mic)
+    let micBaseText = '';
+    function updateMicBtnUI() {
+      const btn = document.getElementById('micBtn');
+      if (btn) btn.classList.toggle('mic-recording', isRecording);
+    }
+
+    function stopVoiceInput() {
+      isRecording = false;
+      if (speechRec) {
+        speechRec.onend = null;
+        speechRec.onerror = null;
+        speechRec.onresult = null;
+        try { speechRec.abort(); } catch (e) {}
+        speechRec = null;
+      }
+      updateMicBtnUI();
+    }
+
+    function startVoiceSession() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return;
+      try { if (speechRec) speechRec.abort(); } catch (e) {}
+      const box = document.getElementById('aiQuickInput');
+      micBaseText = (box ? box.value : aiQuickDraft).trim();
+
+      speechRec = new SR();
+      speechRec.lang = 'vi-VN';
+      speechRec.interimResults = true;
+      speechRec.continuous = true;
+
+      speechRec.onresult = (ev) => {
+        let finalSeg = '';
+        let interimSeg = '';
+        for (let i = 0; i < ev.results.length; i++) {
+          const t = ev.results[i][0]?.transcript || '';
+          if (ev.results[i].isFinal) finalSeg += t + ' ';
+          else interimSeg += t;
+        }
+        const spoken = (finalSeg + interimSeg).trim();
+        const combined = (micBaseText ? micBaseText + ' ' : '') + spoken;
+        aiQuickDraft = combined;
+        const b = document.getElementById('aiQuickInput');
+        if (b) {
+          b.value = combined;
+          const wrap = b.closest('.clearable-wrap');
+          const cbtn = wrap && wrap.querySelector('.clear-btn');
+          if (cbtn) cbtn.classList.toggle('visible', combined.length > 0);
+        }
+      };
+
+      speechRec.onerror = (ev) => {
+        if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+          stopVoiceInput();
+          showToast('Chưa cấp quyền Micro cho trình duyệt!', 'error');
+        } else if (ev.error === 'no-speech' && isRecording) {
+          // ignore brief silence
+        } else {
+          stopVoiceInput();
+        }
+      };
+
+      speechRec.onend = () => {
+        if (isRecording) {
+          // iOS Safari pauses after silence -> commit current text & auto-reconnect smoothly
+          const b = document.getElementById('aiQuickInput');
+          if (b) aiQuickDraft = b.value;
+          setTimeout(() => { if (isRecording) startVoiceSession(); }, 180);
+        } else {
+          updateMicBtnUI();
+        }
+      };
+
+      try {
+        speechRec.start();
+      } catch (e) {
+        stopVoiceInput();
+      }
+    }
+
     function toggleVoiceInput() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
         showToast('Trình duyệt không hỗ trợ Mic trực tiếp, hãy dùng Mic trên bàn phím iPhone!', 'error');
         return;
       }
-      if (isRecording && speechRec) {
-        isRecording = false;
-        try { speechRec.abort(); } catch (e) {}
-        renderCurrentTab();
+      if (isRecording) {
+        stopVoiceInput();
+        showToast('Đã dừng ghi âm!', 'success');
         return;
       }
-      try { if (speechRec) speechRec.abort(); } catch (e) {}
-      speechRec = new SR();
-      speechRec.lang = 'vi-VN';
-      speechRec.interimResults = false;
-      speechRec.continuous = false;
       isRecording = true;
-      renderCurrentTab();
-      showToast('Đang nghe... Hãy đọc nội dung phiếu!');
-
-      speechRec.onresult = (ev) => {
-        const txt = ev.results?.[0]?.[0]?.transcript || '';
-        const box = document.getElementById('aiQuickInput');
-        if (box && txt) {
-          box.value = (box.value ? box.value + ' ' : '') + txt;
-          box.dispatchEvent(new Event('input', { bubbles: true }));
-        }
-      };
-      speechRec.onerror = () => { isRecording = false; renderCurrentTab(); };
-      speechRec.onend = () => { isRecording = false; renderCurrentTab(); };
-      speechRec.start();
+      updateMicBtnUI();
+      showToast('Đang nghe trực tiếp... Đọc xong bấm lại nút Mic đỏ để dừng!');
+      startVoiceSession();
     }
 
     // Image Compression (960px max)
@@ -3319,6 +3382,7 @@ Chỉ đưa những phiếu thật sự có trong nội dung. Không bịa thêm
         }
       });
       aiPendingImageBase64 = null;
+      aiQuickDraft = '';
       pendingAiActions = [];
       saveState();
       closeModal();
