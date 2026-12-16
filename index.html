@@ -8,6 +8,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Xưởng May Pro" />
   <meta name="theme-color" content="#2563eb" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <link rel="apple-touch-icon" href="icon-xuongmay.png" />
   <link rel="icon" href="icon-xuongmay.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -532,8 +535,8 @@
     // =========================================================================
     // 1. CONSTANTS, VERSIONING & STORAGE KEYS (100% ISOLATED)
     // =========================================================================
-    const APP_VERSION = 'v1.0.1';
-    const APP_CHANGELOG = 'Đã gắn cứng kết nối Firebase riêng (xuongmay-9a517) mặc định trên mọi thiết bị và tự động đồng bộ mới nhất mỗi khi mở lại ứng dụng.';
+    const APP_VERSION = 'v1.0.2';
+    const APP_CHANGELOG = 'Sửa triệt để lỗi iPhone Home Screen bị tụt về bản cũ sau khi thoát app (ghi đè trực tiếp bộ nhớ đệm cho cả / và index.html).';
     const DEFAULT_FIREBASE_URL = 'https://xuongmay-9a517-default-rtdb.asia-southeast1.firebasedatabase.app';
     const STORAGE_KEY_DATA = 'xuongmay_pro_data_v1';
     const STORAGE_KEY_THEME = 'xuongmay_pro_theme_v1';
@@ -2957,7 +2960,7 @@
     }
 
     async function forceCacheRefresh() {
-      showToast(`Đang làm mới phiên bản ${APP_VERSION}...`);
+      showToast(`Đang nạp lại bản mới nhất từ máy chủ...`);
       try {
         if ('caches' in window) {
           const keys = await caches.keys();
@@ -2967,10 +2970,14 @@
           const regs = await navigator.serviceWorker.getRegistrations();
           await Promise.all(regs.map(r => r.unregister()));
         }
+        // Force iOS Safari / Home Screen PWA to overwrite HTTP disk cache for BOTH root '/' and 'index.html'
+        const basePath = window.location.origin + window.location.pathname.replace(/index\.html$/i, '');
+        const cleanRoot = basePath.endsWith('/') ? basePath : basePath + '/';
+        const targets = [cleanRoot, cleanRoot + 'index.html'];
+        await Promise.all(targets.map(u => fetch(u, { cache: 'reload' }).catch(() => null)));
       } catch (e) {}
-      const url = new URL(window.location.href);
-      url.searchParams.set('v', Date.now());
-      window.location.replace(url.toString());
+      const cleanUrl = window.location.origin + window.location.pathname;
+      window.location.replace(cleanUrl);
     }
 
     function checkVersionUpdate() {
