@@ -532,8 +532,9 @@
     // =========================================================================
     // 1. CONSTANTS, VERSIONING & STORAGE KEYS (100% ISOLATED)
     // =========================================================================
-    const APP_VERSION = 'v1.0';
-    const APP_CHANGELOG = 'Ra mắt Xưởng May Pro: Quản lý Lô 4 khâu chống thất thoát, cảnh báo linh động, kho vải/phụ liệu đối soát TP, công thợ & công nợ ba mẹ, đồng bộ Firebase riêng & Trợ lý AI Gemini 3 Key.';
+    const APP_VERSION = 'v1.0.1';
+    const APP_CHANGELOG = 'Đã gắn cứng kết nối Firebase riêng (xuongmay-9a517) mặc định trên mọi thiết bị và tự động đồng bộ mới nhất mỗi khi mở lại ứng dụng.';
+    const DEFAULT_FIREBASE_URL = 'https://xuongmay-9a517-default-rtdb.asia-southeast1.firebasedatabase.app';
     const STORAGE_KEY_DATA = 'xuongmay_pro_data_v1';
     const STORAGE_KEY_THEME = 'xuongmay_pro_theme_v1';
     const STORAGE_KEY_VERSION = 'xuongmay_pro_version_v1';
@@ -719,7 +720,7 @@
     let currentTab = 'overview';
     let currentRole = safeGet(STORAGE_KEY_ROLE, 'owner');
     let currentTheme = safeGet(STORAGE_KEY_THEME, 'sapphire');
-    let firebaseUrl = safeGet(STORAGE_KEY_FB, '');
+    let firebaseUrl = safeGet(STORAGE_KEY_FB, '') || DEFAULT_FIREBASE_URL;
     let aiKeys = safeGet(STORAGE_KEY_AI_KEYS, ['', '', '']);
     let aiModelCache = safeGet(STORAGE_KEY_AI_MODELS, {});
     let lotSearchQuery = '';
@@ -3351,6 +3352,12 @@ Yêu cầu của chủ xưởng: ${userMsg}`;
         updateSyncUI('offline', 'Lưu máy • Chưa gắn Firebase');
       }
     }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && firebaseUrl) {
+        pullFromFirebase(true);
+      }
+    });
 
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
