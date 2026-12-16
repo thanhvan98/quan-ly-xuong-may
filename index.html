@@ -1,0 +1,3358 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Xưởng May Pro — Quản Lý Gia Công & AI</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Xưởng May Pro" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="apple-touch-icon" href="icon-xuongmay.png" />
+  <link rel="icon" href="icon-xuongmay.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* 5-Gemstone Luxury Glass Light Fintech Themes */
+    body[data-theme="sapphire"] {
+      --body-bg: #f3f6fc;
+      --body-mesh: radial-gradient(circle at 12% 8%, rgba(59,130,246,0.14), transparent 42%), radial-gradient(circle at 88% 18%, rgba(99,102,241,0.12), transparent 45%), radial-gradient(circle at 50% 92%, rgba(37,99,235,0.08), transparent 48%);
+      --hero-bg: linear-gradient(135deg, #1e3a8a 0%, #3730a3 38%, #4f46e5 74%, #2563eb 100%);
+      --hero-shadow: 0 20px 42px -12px rgba(37, 99, 235, 0.36);
+      --emblem-bg: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      --fab-bg: linear-gradient(135deg, #2563eb 0%, #4f46e5 55%, #7c3aed 100%);
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --accent-text: #1d4ed8;
+    }
+    body[data-theme="emerald"] {
+      --body-bg: #f2faf6;
+      --body-mesh: radial-gradient(circle at 12% 8%, rgba(16,185,129,0.14), transparent 42%), radial-gradient(circle at 88% 18%, rgba(5,150,105,0.12), transparent 45%), radial-gradient(circle at 50% 92%, rgba(4,120,87,0.08), transparent 48%);
+      --hero-bg: linear-gradient(135deg, #064e3b 0%, #047857 42%, #059669 76%, #10b981 100%);
+      --hero-shadow: 0 20px 42px -12px rgba(5, 150, 105, 0.35);
+      --emblem-bg: linear-gradient(135deg, #047857 0%, #10b981 100%);
+      --fab-bg: linear-gradient(135deg, #047857 0%, #059669 55%, #10b981 100%);
+      --accent: #059669;
+      --accent-soft: #ecfdf5;
+      --accent-border: #a7f3d0;
+      --accent-text: #047857;
+    }
+    body[data-theme="amber"] {
+      --body-bg: #fdfaf3;
+      --body-mesh: radial-gradient(circle at 12% 8%, rgba(245,158,11,0.15), transparent 42%), radial-gradient(circle at 88% 18%, rgba(217,119,6,0.12), transparent 45%), radial-gradient(circle at 50% 92%, rgba(180,83,9,0.08), transparent 48%);
+      --hero-bg: linear-gradient(135deg, #78350f 0%, #b45309 42%, #d97706 76%, #f59e0b 100%);
+      --hero-shadow: 0 20px 42px -12px rgba(217, 119, 6, 0.35);
+      --emblem-bg: linear-gradient(135deg, #b45309 0%, #f59e0b 100%);
+      --fab-bg: linear-gradient(135deg, #b45309 0%, #d97706 55%, #f59e0b 100%);
+      --accent: #d97706;
+      --accent-soft: #fffbeb;
+      --accent-border: #fde68a;
+      --accent-text: #b45309;
+    }
+    body[data-theme="amethyst"] {
+      --body-bg: #faf5fc;
+      --body-mesh: radial-gradient(circle at 12% 8%, rgba(168,85,247,0.14), transparent 42%), radial-gradient(circle at 88% 18%, rgba(219,39,119,0.12), transparent 45%), radial-gradient(circle at 50% 92%, rgba(126,34,206,0.08), transparent 48%);
+      --hero-bg: linear-gradient(135deg, #4c1d95 0%, #7e22ce 42%, #a21caf 76%, #db2777 100%);
+      --hero-shadow: 0 20px 42px -12px rgba(126, 34, 206, 0.35);
+      --emblem-bg: linear-gradient(135deg, #7e22ce 0%, #db2777 100%);
+      --fab-bg: linear-gradient(135deg, #7e22ce 0%, #a21caf 55%, #db2777 100%);
+      --accent: #9333ea;
+      --accent-soft: #faf5ff;
+      --accent-border: #e9d5ff;
+      --accent-text: #7e22ce;
+    }
+    body[data-theme="titanium"] {
+      --body-bg: #f5f7fa;
+      --body-mesh: radial-gradient(circle at 12% 8%, rgba(71,85,105,0.12), transparent 42%), radial-gradient(circle at 88% 18%, rgba(100,116,139,0.1), transparent 45%), radial-gradient(circle at 50% 92%, rgba(15,23,42,0.07), transparent 48%);
+      --hero-bg: linear-gradient(135deg, #0f172a 0%, #334155 44%, #475569 78%, #64748b 100%);
+      --hero-shadow: 0 20px 42px -12px rgba(30, 41, 59, 0.34);
+      --emblem-bg: linear-gradient(135deg, #1e293b 0%, #475569 100%);
+      --fab-bg: linear-gradient(135deg, #1e293b 0%, #334155 55%, #475569 100%);
+      --accent: #334155;
+      --accent-soft: #f1f5f9;
+      --accent-border: #cbd5e1;
+      --accent-text: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-main);
+      background-color: var(--body-bg);
+      color: #0f172a;
+      overflow-x: clip;
+      touch-action: manipulation;
+      min-height: 100%;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: var(--body-mesh);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    input, select, textarea {
+      font-size: 16px !important;
+      font-family: var(--font-main);
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Glossy Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+      padding-top: env(safe-area-inset-top, 0px);
+      will-change: transform;
+    }
+
+    .brand-emblem {
+      background: var(--emblem-bg);
+      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.45), 0 6px 16px -4px rgba(15, 23, 42, 0.25);
+    }
+
+    /* Flagship Luxury Glass Hero Card */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--hero-bg);
+      border-radius: 28px;
+      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.35), var(--hero-shadow);
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.04) 42%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-tile {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 18px;
+    }
+
+    /* Pearl Content Cards */
+    .pearl-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 24px;
+      box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.1), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .list-item-opt {
+      content-visibility: auto;
+      contain-intrinsic-size: 96px;
+    }
+
+    /* Recessed Segmented Track */
+    .seg-track {
+      background: #e9eef7;
+      box-shadow: inset 0 1.5px 3px rgba(15, 23, 42, 0.08);
+      border-radius: 16px;
+      padding: 4px;
+    }
+    .seg-btn {
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 13px;
+      color: #475569;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .seg-btn.active {
+      background: #ffffff;
+      color: var(--accent-text);
+      box-shadow: 0 3px 10px -2px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Accent Helpers */
+    .btn-primary {
+      background: var(--fab-bg);
+      color: #ffffff;
+      box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.35), 0 10px 22px -8px rgba(37, 99, 235, 0.42);
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+    .accent-badge {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-border);
+    }
+
+    /* Mandatory 1-Tap X Clear Input Wrapper */
+    .clearable-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+    .clearable-wrap input,
+    .clearable-wrap textarea {
+      padding-right: 42px !important;
+    }
+    .clear-btn {
+      position: absolute;
+      right: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      color: #475569;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      z-index: 3;
+      line-height: 1;
+    }
+    .clearable-wrap.textarea-wrap .clear-btn {
+      top: 10px;
+      transform: none;
+    }
+    .clear-btn.visible {
+      display: inline-flex;
+    }
+    .clear-btn:active {
+      background: #cbd5e1;
+      transform: translateY(-50%) scale(0.92);
+    }
+    .clearable-wrap.textarea-wrap .clear-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Autocomplete dropdown */
+    .ac-list {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      box-shadow: 0 14px 32px -8px rgba(15, 23, 42, 0.22);
+      z-index: 60;
+      max-height: 190px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    /* 60fps GPU Bottom Sheet / Modal System */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(15, 23, 42, 0.54);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      touch-action: none;
+      transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity;
+    }
+    @media (min-width: 640px) {
+      .modal-overlay {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .modal-sheet {
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      background: #ffffff;
+      opacity: 1;
+      border-radius: 28px 28px 0 0;
+      box-shadow: 0 -10px 40px rgba(15, 23, 42, 0.25);
+      display: flex;
+      flex-direction: column;
+      transform: translate3d(0, 26px, 0) scale(0.98);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      .modal-sheet {
+        border-radius: 28px;
+        max-height: 86vh;
+      }
+    }
+    .modal-overlay.open .modal-sheet {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    .modal-body {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px 20px 28px;
+      flex: 1;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid rgba(226, 232, 240, 0.95);
+      padding-bottom: max(8px, env(safe-area-inset-bottom, 8px));
+      padding-top: 6px;
+      box-shadow: 0 -8px 24px -12px rgba(15, 23, 42, 0.12);
+      will-change: transform;
+      transition: transform 0.2s ease;
+    }
+    .bottom-nav.kb-hidden {
+      transform: translate3d(0, 110%, 0);
+    }
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+      padding: 4px 2px;
+      border-radius: 14px;
+      transition: color 0.15s ease;
+    }
+    .nav-btn.active {
+      color: var(--accent-text);
+    }
+    .nav-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 9999px;
+      background: transparent;
+    }
+    .nav-btn.active .nav-dot {
+      background: var(--accent);
+    }
+
+    /* Toast */
+    .toast-box {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 64px);
+      left: 50%;
+      transform: translate3d(-50%, -18px, 0);
+      z-index: 95;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: calc(100vw - 28px);
+      width: max-content;
+    }
+    .toast-box.show {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
+      pointer-events: auto;
+    }
+
+    /* Custom Tap Toggle (No native checkbox quirks on iOS) */
+    .tap-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+    }
+    .tap-toggle.checked {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    /* Pulse for mic */
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+      50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    }
+    .mic-recording {
+      background: #ef4444 !important;
+      color: #ffffff !important;
+      animation: micPulse 1.2s infinite;
+    }
+
+    .main-container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 14px 110px;
+    }
+  </style>
+</head>
+<body data-theme="sapphire">
+  <!-- Toast Notification -->
+  <div id="toastBox" class="toast-box">
+    <div id="toastInner" class="bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2">
+      <span id="toastText"></span>
+    </div>
+  </div>
+
+  <!-- Version Update Banner -->
+  <div id="updateBanner" class="hidden fixed bottom-20 left-3 right-3 max-w-md mx-auto z-50 bg-slate-900 text-white rounded-2xl p-3.5 shadow-2xl border border-slate-700">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-sky-300" id="updateBannerTitle">Đã cập nhật phiên bản mới</div>
+        <div class="text-xs text-slate-200 mt-1 leading-relaxed" id="updateBannerDesc"></div>
+      </div>
+      <button type="button" onclick="dismissUpdateBanner()" class="shrink-0 w-7 h-7 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center text-xs font-bold">✕</button>
+    </div>
+  </div>
+
+  <!-- Sticky Glossy Header -->
+  <header class="app-header">
+    <div class="max-w-[780px] mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="openRoleModal()" class="brand-emblem w-10 h-10 rounded-2xl flex items-center justify-center text-white shrink-0" title="Đổi vai trò">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+        </button>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-[16px] font-extrabold tracking-tight text-slate-900 truncate">Xưởng May Pro</h1>
+            <button type="button" onclick="openRoleModal()" id="rolePillBtn" class="accent-badge text-[11px] font-bold px-2 py-0.5 rounded-full truncate max-w-[110px]">Chủ xưởng</button>
+          </div>
+          <div class="flex items-center gap-1.5 text-[11px] text-slate-500 font-medium">
+            <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
+            <span id="syncStatusText" class="truncate">Lưu máy • Chưa gắn Firebase</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="syncNow()" id="syncBtn" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center" title="Đồng bộ Firebase ngay">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+        </button>
+        <button type="button" onclick="openThemeModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center" title="Đổi màu đá quý">
+          <span id="themeDotIcon" class="w-5 h-5 rounded-full border-2 border-white shadow-sm" style="background: var(--emblem-bg);"></span>
+        </button>
+        <button type="button" onclick="openSettingsModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center" title="Cài đặt, Firebase & AI">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="appMain" class="main-container"></main>
+
+  <!-- Floating Quick Add Button -->
+  <button type="button" id="fabAddBtn" onclick="openQuickActionMenu()" class="btn-primary fixed right-4 bottom-20 z-35 h-12 px-4 rounded-full flex items-center gap-2 font-bold text-sm" style="bottom: calc(68px + env(safe-area-inset-bottom, 6px));">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    <span id="fabLabel">Tạo mới</span>
+  </button>
+
+  <!-- Bottom Navigation Bar -->
+  <nav id="bottomNav" class="bottom-nav">
+    <div class="max-w-[780px] mx-auto grid grid-cols-5 px-2">
+      <button type="button" class="nav-btn active" data-tab="overview" onclick="switchTab('overview')">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Tổng quan</span>
+        <span class="nav-dot"></span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="lots" onclick="switchTab('lots')">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        <span>Lô hàng</span>
+        <span class="nav-dot"></span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="inventory" onclick="switchTab('inventory')">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12"/><path d="M6 14h12"/></svg>
+        <span>Kho & TP</span>
+        <span class="nav-dot"></span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="payroll" onclick="switchTab('payroll')">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span>Công & Nợ</span>
+        <span class="nav-dot"></span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="ai" onclick="switchTab('ai')">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+        <span>Trợ lý AI</span>
+        <span class="nav-dot"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Universal Dynamic Modal Overlay -->
+  <div id="modalOverlay" class="modal-overlay" onclick="handleOverlayClick(event)">
+    <div id="modalSheet" class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="px-5 pt-4 pb-3 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0 bg-white">
+        <div class="min-w-0">
+          <h2 id="modalTitle" class="text-[17px] font-extrabold text-slate-900 truncate">Tiêu đề</h2>
+          <p id="modalSubtitle" class="text-xs text-slate-500 truncate hidden"></p>
+        </div>
+        <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold text-sm shrink-0">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Hidden file inputs -->
+  <input type="file" id="jsonImportFile" accept=".json,application/json" class="hidden" onchange="handleJsonFileImport(event)" />
+  <input type="file" id="aiImageInput" accept="image/*" class="hidden" onchange="handleAiImagePicked(event)" />
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS, VERSIONING & STORAGE KEYS (100% ISOLATED)
+    // =========================================================================
+    const APP_VERSION = 'v1.0';
+    const APP_CHANGELOG = 'Ra mắt Xưởng May Pro: Quản lý Lô 4 khâu chống thất thoát, cảnh báo linh động, kho vải/phụ liệu đối soát TP, công thợ & công nợ ba mẹ, đồng bộ Firebase riêng & Trợ lý AI Gemini 3 Key.';
+    const STORAGE_KEY_DATA = 'xuongmay_pro_data_v1';
+    const STORAGE_KEY_THEME = 'xuongmay_pro_theme_v1';
+    const STORAGE_KEY_VERSION = 'xuongmay_pro_version_v1';
+    const STORAGE_KEY_ROLE = 'xuongmay_pro_role_v1';
+    const STORAGE_KEY_FB = 'xuongmay_pro_firebase_url_v1';
+    const STORAGE_KEY_AI_KEYS = 'xuongmay_pro_ai_keys_v1';
+    const STORAGE_KEY_AI_MODELS = 'xuongmay_pro_ai_models_v1';
+
+    const ROLES = [
+      { id: 'owner', name: 'Chủ xưởng', desc: 'Toàn quyền xem đối soát chéo, giá vốn, công nợ, cài đặt & Audit Log' },
+      { id: 'cutter', name: 'Anh Cắt', desc: 'Tạo lô cắt mới, ghi nhận cây vải NCC & số bộ cắt ra' },
+      { id: 'house', name: 'Chị Phượng (Nhà)', desc: 'Giao/nhận thợ may, kiểm đếm hàng TP về, báo thiếu phụ liệu, ủi đóng gói' },
+      { id: 'buyer', name: 'Duy (Mua TP)', desc: 'Báo mua phụ liệu & vải từ thành phố về nhà' },
+      { id: 'button', name: 'Ba Duy (Làm nút)', desc: 'Bên thứ 3 kiểm đếm & xác nhận số lượng làm nút độc lập' },
+      { id: 'parents', name: 'Ba Mẹ (Bán hàng)', desc: 'Xác nhận số lượng hàng nhận lên bán & ghi nhận tiền chuyển về' }
+    ];
+
+    const THEMES = [
+      { id: 'sapphire', name: 'Sapphire Xanh Dương', color: 'linear-gradient(135deg,#2563eb,#4f46e5)' },
+      { id: 'emerald', name: 'Ngọc Lục Bảo', color: 'linear-gradient(135deg,#047857,#10b981)' },
+      { id: 'amber', name: 'Vàng Hổ Phách', color: 'linear-gradient(135deg,#b45309,#f59e0b)' },
+      { id: 'amethyst', name: 'Thạch Anh Tím Hồng', color: 'linear-gradient(135deg,#7e22ce,#db2777)' },
+      { id: 'titanium', name: 'Bạch Kim Ánh Thép', color: 'linear-gradient(135deg,#0f172a,#64748b)' }
+    ];
+
+    // =========================================================================
+    // 2. SAFE STORAGE & SAMPLE DATA
+    // =========================================================================
+    function safeGet(key, fallback = null) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    }
+    function safeSet(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    function daysAgoISO(days) {
+      const d = new Date();
+      d.setDate(d.getDate() - days);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function todayISO() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function createDefaultData() {
+      return {
+        isSample: true,
+        updatedAt: Date.now(),
+        settings: {
+          maxDaysTailor: 10,
+          maxDaysUncutAssign: 10,
+          maxDaysAccessoryDebt: 10,
+          defaultDefectPct: 3,
+          anomalyRatio: 2.0,
+          anomalyMinDiff: 3
+        },
+        products: [
+          {
+            id: 'prod_1', code: 'PJ-GAU', name: 'Bộ Pijama Con Gấu',
+            needsButton: true, tailorPrice: 18000, sellPrice: 68000, buttonPrice: 2500, packPrice: 2000,
+            defectPctOverride: null, fabricPerUnit: 1.8, fabricPricePerUnit: 24000,
+            accessories: [
+              { itemId: 'inv_acc_1', qtyPerUnit: 0.015 },
+              { itemId: 'inv_acc_2', qtyPerUnit: 1 }
+            ]
+          },
+          {
+            id: 'prod_2', code: 'BD-HOA', name: 'Đồ Bộ Hoa Nhí Tay Ngắn',
+            needsButton: false, tailorPrice: 15000, sellPrice: 55000, buttonPrice: 0, packPrice: 1500,
+            defectPctOverride: null, fabricPerUnit: 1.5, fabricPricePerUnit: 20000,
+            accessories: [
+              { itemId: 'inv_acc_1', qtyPerUnit: 0.012 }
+            ]
+          },
+          {
+            id: 'prod_3', code: 'PJ-LUA', name: 'Pijama Lụa Phối Viền',
+            needsButton: true, tailorPrice: 22000, sellPrice: 82000, buttonPrice: 3000, packPrice: 2500,
+            defectPctOverride: 2.5, fabricPerUnit: 2.0, fabricPricePerUnit: 31000,
+            accessories: [
+              { itemId: 'inv_acc_1', qtyPerUnit: 0.015 },
+              { itemId: 'inv_acc_3', qtyPerUnit: 5 }
+            ]
+          }
+        ],
+        tailors: [
+          { id: 't_1', name: 'Cô Lan', phone: '0909123456', note: 'May pijama kỹ' },
+          { id: 't_2', name: 'Chị Mai', phone: '0918222333', note: 'Nhận số lượng lớn' },
+          { id: 't_3', name: 'Cô Hạnh', phone: '0933444555', note: 'May đồ bộ nhanh' },
+          { id: 't_4', name: 'Chị Thảo', phone: '0977888999', note: 'Chuyên hàng lụa' }
+        ],
+        inventory: [
+          { id: 'inv_fab_1', type: 'fabric', name: 'Vải Kate Thái Xanh', supplier: 'NCC Tuấn (Tân Bình)', unit: 'cây', stock: 34, minStock: 15, unitPrice: 1350000, manualLowAlert: false },
+          { id: 'inv_fab_2', type: 'fabric', name: 'Vải Tôn Lụa Hoa Nhí', supplier: 'NCC Hương Vải', unit: 'cây', stock: 12, minStock: 15, unitPrice: 1180000, manualLowAlert: true, alertNote: 'Chị Phượng báo sắp hết mẫu hoa nhí' },
+          { id: 'inv_acc_1', type: 'accessory', name: 'Dây thun 2 phân', supplier: 'Chợ Đại Quang Minh', unit: 'kg', stock: 18, minStock: 10, unitPrice: 95000, manualLowAlert: false },
+          { id: 'inv_acc_2', type: 'accessory', name: 'Hình ủi Con Gấu', supplier: 'Sạp Linh TP', unit: 'cái', stock: 120, minStock: 500, unitPrice: 1200, manualLowAlert: true, alertNote: 'Chị Phượng báo thiếu con gấu cho lô PJ-08' },
+          { id: 'inv_acc_3', type: 'accessory', name: 'Nút ngọc trai trắng', supplier: 'Sạp Linh TP', unit: 'cái', stock: 3200, minStock: 1000, unitPrice: 350, manualLowAlert: false }
+        ],
+        purchases: [
+          {
+            id: 'po_1', date: daysAgoISO(1), buyer: 'Duy', itemId: 'inv_acc_1', itemName: 'Dây thun 2 phân',
+            supplier: 'Chợ Đại Quang Minh', unit: 'kg', qtyBought: 5, qtyReceived: null,
+            totalCost: 475000, status: 'pending', note: 'Duy đã gởi chành xe về nhà'
+          },
+          {
+            id: 'po_2', date: daysAgoISO(4), buyer: 'Duy', itemId: 'inv_acc_2', itemName: 'Hình ủi Con Gấu',
+            supplier: 'Sạp Linh TP', unit: 'cái', qtyBought: 1000, qtyReceived: 800,
+            totalCost: 1200000, status: 'mismatch', receivedBy: 'Chị Phượng', receivedDate: daysAgoISO(3),
+            note: 'Sạp giao thiếu 200 con, đang hẹn bù đợt sau'
+          }
+        ],
+        lots: [
+          {
+            id: 'lot_1', code: 'LÔ #PJ-08', productId: 'prod_1', cutDate: daysAgoISO(13),
+            cutter: 'Anh Cắt', fabricId: 'inv_fab_1', fabricName: 'Vải Kate Thái Xanh', fabricSupplier: 'NCC Tuấn (Tân Bình)',
+            fabricRolls: 18, cutQty: 1000, needsButton: true,
+            assignments: [
+              {
+                id: 'asg_1', tailorId: 't_1', tailorName: 'Cô Lan', assignDate: daysAgoISO(12),
+                qtyAssigned: 200, accessoryStatus: 'debt', accessoryDebtNote: 'Nợ 200 hình Con Gấu',
+                returns: []
+              },
+              {
+                id: 'asg_2', tailorId: 't_2', tailorName: 'Chị Mai', assignDate: daysAgoISO(9),
+                qtyAssigned: 300, accessoryStatus: 'ok', accessoryDebtNote: '',
+                returns: [
+                  { id: 'ret_1', date: daysAgoISO(2), qtyGood: 292, qtyDefect: 8, defectReason: 'lost_or_ruined', note: 'Báo rớt 8 bộ' }
+                ]
+              },
+              {
+                id: 'asg_3', tailorId: 't_3', tailorName: 'Cô Hạnh', assignDate: daysAgoISO(9),
+                qtyAssigned: 300, accessoryStatus: 'ok', accessoryDebtNote: '',
+                returns: [
+                  { id: 'ret_2', date: daysAgoISO(3), qtyGood: 298, qtyDefect: 2, defectReason: 'fabric_fault', note: '2 bộ lỗi dệt vải' }
+                ]
+              },
+              {
+                id: 'asg_4', tailorId: 't_4', tailorName: 'Chị Thảo', assignDate: daysAgoISO(8),
+                qtyAssigned: 200, accessoryStatus: 'ok', accessoryDebtNote: '',
+                returns: [
+                  { id: 'ret_3', date: daysAgoISO(1), qtyGood: 199, qtyDefect: 1, defectReason: 'sewing_fix', note: '1 bộ sửa lại đường chỉ' }
+                ]
+              }
+            ],
+            buttonChecks: [
+              { id: 'btn_1', date: daysAgoISO(1), checker: 'Ba Duy', qtyChecked: 789, note: 'Đã đếm & đóng nút đủ 789 bộ' }
+            ],
+            exportsToParents: [
+              { id: 'exp_1', date: daysAgoISO(0), qty: 750, unitPrice: 68000, note: 'Chuyến xe sáng lên Ba Mẹ' }
+            ],
+            houseStockOverride: null,
+            note: 'Lô chạy chính tháng này'
+          },
+          {
+            id: 'lot_2', code: 'LÔ #BD-09', productId: 'prod_2', cutDate: daysAgoISO(11),
+            cutter: 'Anh Cắt', fabricId: 'inv_fab_2', fabricName: 'Vải Tôn Lụa Hoa Nhí', fabricSupplier: 'NCC Hương Vải',
+            fabricRolls: 10, cutQty: 500, needsButton: false,
+            assignments: [],
+            buttonChecks: [],
+            exportsToParents: [],
+            houseStockOverride: null,
+            note: 'Cắt xong nhưng đang chờ phân thợ'
+          }
+        ],
+        tailorAdvances: [
+          { id: 'adv_1', date: daysAgoISO(5), tailorId: 't_2', tailorName: 'Chị Mai', amount: 1500000, type: 'advance', note: 'Ứng giữa tháng' },
+          { id: 'adv_2', date: daysAgoISO(3), tailorId: 't_3', tailorName: 'Cô Hạnh', amount: 1000000, type: 'advance', note: 'Ứng tiền nhà' }
+        ],
+        parentPayments: [
+          { id: 'pay_1', date: daysAgoISO(0), amount: 35000000, note: 'Ba Mẹ chuyển khoản đợt 1 lô PJ-08' }
+        ],
+        auditLogs: [
+          { id: 'log_1', time: Date.now() - 86400000, role: 'Anh Cắt', action: 'Tạo LÔ #PJ-08 (1.000 bộ, 18 cây vải NCC Tuấn)' },
+          { id: 'log_2', time: Date.now() - 36000000, role: 'Ba Duy (Làm nút)', action: 'Xác nhận kiểm đếm 789 bộ LÔ #PJ-08' }
+        ]
+      };
+    }
+
+    let state = safeGet(STORAGE_KEY_DATA, null) || createDefaultData();
+    let currentTab = 'overview';
+    let currentRole = safeGet(STORAGE_KEY_ROLE, 'owner');
+    let currentTheme = safeGet(STORAGE_KEY_THEME, 'sapphire');
+    let firebaseUrl = safeGet(STORAGE_KEY_FB, '');
+    let aiKeys = safeGet(STORAGE_KEY_AI_KEYS, ['', '', '']);
+    let aiModelCache = safeGet(STORAGE_KEY_AI_MODELS, {});
+    let lotSearchQuery = '';
+    let lotStatusFilter = 'all';
+    let invSubTab = 'stock';
+    let invSearchQuery = '';
+    let payrollSubTab = 'tailors';
+    let payrollMonth = todayISO().slice(0, 7);
+    let aiChatHistory = [];
+    let aiPendingImageBase64 = null;
+    let speechRec = null;
+    let isRecording = false;
+    let syncTimer = null;
+    let savedScrollY = 0;
+    let modalOpenCount = 0;
+
+    // =========================================================================
+    // 3. UTILITIES (VIETNAMESE ACCENT-INSENSITIVE, FORMATTERS, SCROLL LOCK)
+    // =========================================================================
+    function removeAccents(str) {
+      return String(str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+        .toLowerCase();
+    }
+
+    function smartMatch(text, query) {
+      if (!query || !query.trim()) return true;
+      const normText = removeAccents(text);
+      const tokens = removeAccents(query).trim().split(/\s+/);
+      return tokens.every(t => normText.includes(t));
+    }
+
+    function fmtNum(n) {
+      const v = Number(n) || 0;
+      return v.toLocaleString('vi-VN');
+    }
+
+    function fmtMoney(n) {
+      const v = Math.round(Number(n) || 0);
+      return v.toLocaleString('vi-VN') + 'đ';
+    }
+
+    function fmtDate(iso) {
+      if (!iso) return '—';
+      const parts = String(iso).split('-');
+      if (parts.length !== 3) return iso;
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function daysBetween(isoDate) {
+      if (!isoDate) return 0;
+      const d1 = new Date(isoDate + 'T00:00:00');
+      const now = new Date();
+      const d2 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.max(0, Math.floor((d2 - d1) / 86400000));
+    }
+
+    function uid(prefix) {
+      return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+    }
+
+    function escHtml(s) {
+      return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function showToast(msg, type = 'dark') {
+      const box = document.getElementById('toastBox');
+      const inner = document.getElementById('toastInner');
+      const text = document.getElementById('toastText');
+      if (!box || !inner || !text) return;
+      text.textContent = msg;
+      inner.className = type === 'error'
+        ? 'bg-rose-600 text-white text-sm font-semibold px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2'
+        : type === 'success'
+        ? 'bg-emerald-600 text-white text-sm font-semibold px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2'
+        : 'bg-slate-900 text-white text-sm font-semibold px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2';
+      box.classList.add('show');
+      clearTimeout(box._t);
+      box._t = setTimeout(() => box.classList.remove('show'), 2800);
+    }
+
+    function copyText(text, successMsg = 'Đã sao chép!') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg, 'success')).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(successMsg, 'success'); }
+      catch (e) { showToast('Không thể sao chép tự động', 'error'); }
+      document.body.removeChild(ta);
+    }
+
+    // Strict iOS Background Scroll-Lock
+    function lockBodyScroll() {
+      if (modalOpenCount === 0) {
+        savedScrollY = window.scrollY || window.pageYOffset || 0;
+        document.body.style.position = 'fixed';
+        document.body.style.top = `-${savedScrollY}px`;
+        document.body.style.left = '0';
+        document.body.style.right = '0';
+        document.body.style.width = '100%';
+        document.body.style.overflow = 'hidden';
+      }
+      modalOpenCount++;
+    }
+
+    function unlockBodyScroll() {
+      modalOpenCount = Math.max(0, modalOpenCount - 1);
+      if (modalOpenCount === 0) {
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.left = '';
+        document.body.style.right = '';
+        document.body.style.width = '';
+        document.body.style.overflow = '';
+        window.scrollTo(0, savedScrollY);
+      }
+    }
+
+    function openModal(title, html, subtitle = '') {
+      document.getElementById('modalTitle').textContent = title;
+      const subEl = document.getElementById('modalSubtitle');
+      if (subtitle) {
+        subEl.textContent = subtitle;
+        subEl.classList.remove('hidden');
+      } else {
+        subEl.classList.add('hidden');
+      }
+      document.getElementById('modalBody').innerHTML = html;
+      const ov = document.getElementById('modalOverlay');
+      if (!ov.classList.contains('open')) {
+        lockBodyScroll();
+        ov.classList.add('open');
+      }
+      initClearButtons(document.getElementById('modalBody'));
+    }
+
+    function closeModal() {
+      const ov = document.getElementById('modalOverlay');
+      if (ov.classList.contains('open')) {
+        ov.classList.remove('open');
+        unlockBodyScroll();
+      }
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target.id === 'modalOverlay') closeModal();
+    }
+
+    // Mandatory 1-Tap X Clear Button Auto-Binder
+    function initClearButtons(root = document) {
+      root.querySelectorAll('.clearable-wrap').forEach(wrap => {
+        const input = wrap.querySelector('input, textarea');
+        const btn = wrap.querySelector('.clear-btn');
+        if (!input || !btn) return;
+        const syncVis = () => {
+          if (input.value && input.value.length > 0) btn.classList.add('visible');
+          else btn.classList.remove('visible');
+        };
+        syncVis();
+        if (!input._clearBound) {
+          input._clearBound = true;
+          input.addEventListener('input', syncVis);
+        }
+        if (!btn._clearBound) {
+          btn._clearBound = true;
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            input.value = '';
+            syncVis();
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            input.focus();
+          });
+        }
+      });
+    }
+
+    // =========================================================================
+    // 4. AUDIT LOG, PERSISTENCE & FIREBASE REALTIME DATABASE SYNC
+    // =========================================================================
+    function getRoleObj(id = currentRole) {
+      return ROLES.find(r => r.id === id) || ROLES[0];
+    }
+
+    function logAudit(action) {
+      state.auditLogs = state.auditLogs || [];
+      state.auditLogs.unshift({
+        id: uid('log'),
+        time: Date.now(),
+        role: getRoleObj().name,
+        action
+      });
+      if (state.auditLogs.length > 150) state.auditLogs.length = 150;
+    }
+
+    function saveState(skipCloud = false) {
+      state.updatedAt = Date.now();
+      safeSet(STORAGE_KEY_DATA, state);
+      if (!skipCloud && firebaseUrl) {
+        scheduleFirebasePush();
+      }
+    }
+
+    function normalizeFirebaseUrl(raw) {
+      if (!raw) return '';
+      const trimmed = String(raw).trim();
+      const match = trimmed.match(/https:\/\/[a-zA-Z0-9.-]+firebaseio\.com|https:\/\/[a-zA-Z0-9.-]+firebasedatabase\.app/);
+      if (match) return match[0].replace(/\/+$/, '');
+      if (trimmed.startsWith('https://')) return trimmed.replace(/\/+$/, '');
+      return '';
+    }
+
+    function updateSyncUI(status, text) {
+      const dot = document.getElementById('syncDot');
+      const txt = document.getElementById('syncStatusText');
+      if (!dot || !txt) return;
+      if (status === 'ok') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500 inline-block';
+      } else if (status === 'syncing') {
+        dot.className = 'w-2 h-2 rounded-full bg-sky-500 animate-pulse inline-block';
+      } else if (status === 'error') {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500 inline-block';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 inline-block';
+      }
+      txt.textContent = text;
+    }
+
+    function scheduleFirebasePush() {
+      clearTimeout(syncTimer);
+      updateSyncUI('syncing', 'Đang đồng bộ Firebase...');
+      syncTimer = setTimeout(() => pushToFirebase(), 700);
+    }
+
+    async function pushToFirebase() {
+      if (!firebaseUrl) {
+        updateSyncUI('offline', 'Lưu máy • Chưa gắn Firebase');
+        return false;
+      }
+      try {
+        const res = await fetch(`${firebaseUrl}/xuongmay_pro_v1.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(state)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        updateSyncUI('ok', 'Firebase đã đồng bộ');
+        return true;
+      } catch (err) {
+        updateSyncUI('error', 'Lỗi đồng bộ Firebase');
+        return false;
+      }
+    }
+
+    async function pullFromFirebase(silent = false) {
+      if (!firebaseUrl) {
+        updateSyncUI('offline', 'Lưu máy • Chưa gắn Firebase');
+        return false;
+      }
+      updateSyncUI('syncing', 'Đang tải từ Firebase...');
+      try {
+        const res = await fetch(`${firebaseUrl}/xuongmay_pro_v1.json`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const cloudData = await res.json();
+        if (cloudData && typeof cloudData === 'object' && Array.isArray(cloudData.lots)) {
+          if (!state.updatedAt || (cloudData.updatedAt && cloudData.updatedAt > state.updatedAt) || !silent) {
+            state = cloudData;
+            safeSet(STORAGE_KEY_DATA, state);
+            renderCurrentTab();
+          }
+          updateSyncUI('ok', 'Firebase đã đồng bộ');
+          if (!silent) showToast('Đã đồng bộ dữ liệu mới nhất từ Firebase!', 'success');
+          return true;
+        } else {
+          // Cloud empty -> push local up
+          const ok = await pushToFirebase();
+          if (ok && !silent) showToast('Đã đẩy dữ liệu lên Firebase mới!', 'success');
+          return ok;
+        }
+      } catch (err) {
+        updateSyncUI('error', 'Không kết nối được Firebase');
+        if (!silent) showToast('Không thể kết nối Firebase. Kiểm tra lại URL & Rules!', 'error');
+        return false;
+      }
+    }
+
+    function syncNow() {
+      if (!firebaseUrl) {
+        openSettingsModal('firebase');
+        showToast('Hãy dán Firebase URL của dự án xuongmay để bật đồng bộ online!');
+        return;
+      }
+      pullFromFirebase(false);
+    }
+
+    // =========================================================================
+    // 5. CORE BUSINESS ANALYTICS & ANTI-FRAUD ENGINE
+    // =========================================================================
+    function getProduct(prodId) {
+      return (state.products || []).find(p => p.id === prodId) || {
+        name: 'Chưa rõ mã', code: 'N/A', tailorPrice: 0, sellPrice: 0, buttonPrice: 0, packPrice: 0,
+        needsButton: false, defectPctOverride: null, fabricPerUnit: 0, fabricPricePerUnit: 0, accessories: []
+      };
+    }
+
+    function computeLotStats(lot) {
+      const prod = getProduct(lot.productId);
+      const cfg = state.settings || { maxDaysTailor: 10, maxDaysUncutAssign: 10, maxDaysAccessoryDebt: 10, defaultDefectPct: 3, anomalyRatio: 2.0, anomalyMinDiff: 3 };
+      const allowedPct = prod.defectPctOverride != null ? Number(prod.defectPctOverride) : Number(cfg.defaultDefectPct || 3);
+
+      let totalAssigned = 0;
+      let totalGood = 0;
+      let totalDefect = 0;
+      let totalInTailor = 0;
+      let debtAccCount = 0;
+      const overdueTailors = [];
+      const anomalyTailors = [];
+      const debtAccItems = [];
+
+      const tailorRates = [];
+
+      (lot.assignments || []).forEach(a => {
+        const assigned = Number(a.qtyAssigned) || 0;
+        let good = 0, defect = 0;
+        (a.returns || []).forEach(r => {
+          good += Number(r.qtyGood) || 0;
+          defect += Number(r.qtyDefect) || 0;
+        });
+        const remaining = Math.max(0, assigned - good - defect);
+        totalAssigned += assigned;
+        totalGood += good;
+        totalDefect += defect;
+        totalInTailor += remaining;
+
+        const daysHeld = daysBetween(a.assignDate);
+        if (remaining > 0 && daysHeld >= cfg.maxDaysTailor) {
+          overdueTailors.push({
+            assignmentId: a.id, tailorName: a.tailorName, remaining, daysHeld, assignDate: a.assignDate
+          });
+        }
+        if (a.accessoryStatus === 'debt') {
+          debtAccCount++;
+          const debtDays = daysBetween(a.assignDate);
+          debtAccItems.push({
+            assignmentId: a.id, tailorName: a.tailorName, note: a.accessoryDebtNote || 'Thiếu phụ liệu',
+            days: debtDays, overdue: debtDays >= cfg.maxDaysAccessoryDebt
+          });
+        }
+        if (good + defect > 0) {
+          const pct = (defect / (good + defect)) * 100;
+          tailorRates.push({ a, good, defect, total: good + defect, pct });
+        }
+      });
+
+      // Cross-check defect anomaly within same lot
+      tailorRates.forEach(tr => {
+        const others = tailorRates.filter(o => o.a.id !== tr.a.id);
+        const avgOtherPct = others.length > 0
+          ? others.reduce((s, o) => s + o.pct, 0) / others.length
+          : 0;
+        const avgOtherDef = others.length > 0
+          ? others.reduce((s, o) => s + o.defect, 0) / others.length
+          : 0;
+
+        const exceedsHard = tr.pct > allowedPct;
+        const exceedsPeers = others.length > 0 && tr.defect >= cfg.anomalyMinDiff && (
+          (avgOtherPct > 0 && tr.pct >= avgOtherPct * cfg.anomalyRatio) ||
+          (avgOtherPct === 0 && tr.defect >= cfg.anomalyMinDiff) ||
+          (tr.defect - avgOtherDef >= Math.max(cfg.anomalyMinDiff, 4))
+        );
+
+        if (exceedsHard || exceedsPeers) {
+          anomalyTailors.push({
+            tailorName: tr.a.tailorName,
+            defect: tr.defect,
+            total: tr.total,
+            pct: tr.pct,
+            avgOtherPct,
+            reason: exceedsHard
+              ? `Vượt định mức ${allowedPct}% (${tr.pct.toFixed(1)}%)`
+              : `Rớt cao hơn mặt bằng lô (${tr.pct.toFixed(1)}% vs TB ${avgOtherPct.toFixed(1)}%)`
+          });
+        }
+      });
+
+      const buttonChecked = (lot.buttonChecks || []).reduce((s, b) => s + (Number(b.qtyChecked) || 0), 0);
+      const exportedToParents = (lot.exportsToParents || []).reduce((s, e) => s + (Number(e.qty) || 0), 0);
+      const expectedHouseStock = Math.max(0, totalGood - exportedToParents);
+      const houseStock = lot.houseStockOverride != null ? Number(lot.houseStockOverride) : expectedHouseStock;
+
+      // Cross-check discrepancies
+      const cutQty = Number(lot.cutQty) || 0;
+      const unassignedCut = Math.max(0, cutQty - totalAssigned);
+      const uncutDays = daysBetween(lot.cutDate);
+      const uncutOverdue = unassignedCut > 0 && uncutDays >= cfg.maxDaysUncutAssign;
+
+      // Discrepancy 1: Button check vs Good returned (when button check exists & done)
+      const buttonDiff = (lot.needsButton && buttonChecked > 0 && totalGood > 0) ? (totalGood - buttonChecked) : 0;
+      // Discrepancy 2: House stock override mismatch
+      const stockDiff = lot.houseStockOverride != null ? (expectedHouseStock - houseStock) : 0;
+      // Discrepancy 3: Exported > Good returned or > Button checked
+      const exportMismatch = (exportedToParents > totalGood) || (lot.needsButton && buttonChecked > 0 && exportedToParents > buttonChecked);
+
+      const defectPct = (totalGood + totalDefect) > 0 ? (totalDefect / (totalGood + totalDefect)) * 100 : 0;
+
+      // Cost & Profit Estimation (COGS)
+      const fabricCost = cutQty * (Number(prod.fabricPricePerUnit) || 0);
+      const accCost = cutQty * (prod.accessories || []).reduce((s, ac) => {
+        const inv = state.inventory.find(i => i.id === ac.itemId);
+        return s + (Number(ac.qtyPerUnit) || 0) * (inv ? Number(inv.unitPrice) || 0 : 0);
+      }, 0);
+      const tailorCost = totalGood * (Number(prod.tailorPrice) || 0);
+      const buttonCost = lot.needsButton ? (buttonChecked || totalGood) * (Number(prod.buttonPrice) || 0) : 0;
+      const packCost = totalGood * (Number(prod.packPrice) || 0);
+      const totalCost = fabricCost + accCost + tailorCost + buttonCost + packCost;
+      const unitCogs = totalGood > 0 ? totalCost / totalGood : (cutQty > 0 ? totalCost / cutQty : 0);
+      const estRevenue = totalGood * (Number(prod.sellPrice) || 0);
+      const estProfit = estRevenue - totalCost;
+
+      // Status
+      let status = 'active';
+      if (cutQty > 0 && exportedToParents >= totalGood && totalInTailor === 0 && unassignedCut === 0 && totalGood > 0) {
+        status = 'done';
+      }
+      const hasAlert = overdueTailors.length > 0 || anomalyTailors.length > 0 || uncutOverdue || exportMismatch || stockDiff !== 0 || Math.abs(buttonDiff) > 0 || debtAccItems.some(d => d.overdue);
+
+      return {
+        prod, allowedPct, cutQty, totalAssigned, unassignedCut, uncutDays, uncutOverdue,
+        totalGood, totalDefect, defectPct, totalInTailor,
+        buttonChecked, buttonDiff, exportedToParents, expectedHouseStock, houseStock, stockDiff, exportMismatch,
+        debtAccCount, debtAccItems, overdueTailors, anomalyTailors,
+        totalCost, unitCogs, estRevenue, estProfit, status, hasAlert
+      };
+    }
+
+    function computeAllAlerts() {
+      const alerts = [];
+      const cfg = state.settings;
+
+      (state.lots || []).forEach(lot => {
+        const st = computeLotStats(lot);
+        st.overdueTailors.forEach(o => {
+          alerts.push({
+            severity: 'high', category: 'overdue', lotId: lot.id,
+            title: `${lot.code} • ${o.tailorName} giữ ${o.daysHeld} ngày`,
+            desc: `Còn ${fmtNum(o.remaining)} bộ chưa trả (vượt mốc ${cfg.maxDaysTailor} ngày).`
+          });
+        });
+        if (st.uncutOverdue) {
+          alerts.push({
+            severity: 'high', category: 'uncut', lotId: lot.id,
+            title: `${lot.code} • Cắt ${st.uncutDays} ngày chưa giao hết`,
+            desc: `Còn ${fmtNum(st.unassignedCut)}/${fmtNum(st.cutQty)} bộ chưa giao thợ (mốc ${cfg.maxDaysUncutAssign} ngày).`
+          });
+        }
+        st.anomalyTailors.forEach(an => {
+          alerts.push({
+            severity: 'medium', category: 'defect', lotId: lot.id,
+            title: `${lot.code} • ${an.tailorName} rớt ${an.defect}/${an.total} bộ`,
+            desc: an.reason
+          });
+        });
+        if (st.exportMismatch || st.stockDiff !== 0) {
+          alerts.push({
+            severity: 'high', category: 'mismatch', lotId: lot.id,
+            title: `${lot.code} • Lệch số đối soát 4 khâu!`,
+            desc: st.exportMismatch
+              ? `Xuất lên Ba Mẹ (${st.exportedToParents}) không khớp số nhận/làm nút.`
+              : `Tồn nhà thực tế lệch ${Math.abs(st.stockDiff)} bộ so với sổ sách.`
+          });
+        }
+        if (st.buttonDiff !== 0) {
+          alerts.push({
+            severity: 'medium', category: 'button', lotId: lot.id,
+            title: `${lot.code} • Chênh lệch khâu Làm nút (Ba Duy)`,
+            desc: `Thợ trả ${st.totalGood} bộ nhưng Ba Duy kiểm ${st.buttonChecked} bộ (lệch ${Math.abs(st.buttonDiff)} bộ).`
+          });
+        }
+        st.debtAccItems.forEach(d => {
+          if (d.overdue) {
+            alerts.push({
+              severity: 'medium', category: 'acc_debt', lotId: lot.id,
+              title: `${lot.code} • Nợ phụ liệu quá ${d.days} ngày`,
+              desc: `${d.tailorName}: ${d.note}`
+            });
+          }
+        });
+      });
+
+      // Inventory alerts
+      (state.inventory || []).forEach(inv => {
+        if (inv.stock <= inv.minStock || inv.manualLowAlert) {
+          alerts.push({
+            severity: inv.stock <= inv.minStock * 0.5 ? 'high' : 'low', category: 'inventory',
+            title: `Kho sắp hết: ${inv.name}`,
+            desc: `Còn ${fmtNum(inv.stock)} ${inv.unit} (tối thiểu ${fmtNum(inv.minStock)}). ${inv.alertNote || ''}`
+          });
+        }
+      });
+
+      // Purchase mismatch alerts
+      (state.purchases || []).forEach(po => {
+        if (po.status === 'mismatch') {
+          alerts.push({
+            severity: 'high', category: 'purchase',
+            title: `Lệch hàng TP: ${po.itemName}`,
+            desc: `${po.buyer} báo mua ${po.qtyBought} ${po.unit}, nhà thực nhận ${po.qtyReceived} ${po.unit}.`
+          });
+        }
+      });
+
+      return alerts;
+    }
+
+    // =========================================================================
+    // 6. MAIN TAB ROUTER & RENDERERS
+    // =========================================================================
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+      const fab = document.getElementById('fabAddBtn');
+      if (fab) {
+        fab.style.display = tab === 'ai' ? 'none' : 'flex';
+      }
+      renderCurrentTab();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function renderCurrentTab() {
+      const main = document.getElementById('appMain');
+      if (!main) return;
+      if (currentTab === 'overview') main.innerHTML = renderOverviewTab();
+      else if (currentTab === 'lots') main.innerHTML = renderLotsTab();
+      else if (currentTab === 'inventory') main.innerHTML = renderInventoryTab();
+      else if (currentTab === 'payroll') main.innerHTML = renderPayrollTab();
+      else if (currentTab === 'ai') main.innerHTML = renderAiTab();
+      initClearButtons(main);
+    }
+
+    // --- TAB 1: OVERVIEW ---
+    function renderOverviewTab() {
+      const alerts = computeAllAlerts();
+      const activeLots = state.lots.filter(l => computeLotStats(l).status === 'active');
+      const totalCutActive = activeLots.reduce((s, l) => s + (Number(l.cutQty) || 0), 0);
+      const totalExportedActive = activeLots.reduce((s, l) => s + computeLotStats(l).exportedToParents, 0);
+      const pctDone = totalCutActive > 0 ? Math.min(100, Math.round((totalExportedActive / totalCutActive) * 100)) : 0;
+
+      const overdueCount = alerts.filter(a => a.category === 'overdue' || a.category === 'uncut').length;
+      const anomalyCount = alerts.filter(a => a.category === 'defect' || a.category === 'mismatch' || a.category === 'button').length;
+      const debtAccLots = state.lots.filter(l => computeLotStats(l).debtAccCount > 0).length;
+      const pendingPO = state.purchases.filter(p => p.status === 'pending').length;
+
+      // SVG ring gauge
+      const r = 24, circ = 2 * Math.PI * r;
+      const dashOffset = circ * (1 - pctDone / 100);
+
+      const alertHtml = alerts.length === 0
+        ? `<div class="pearl-card p-5 text-center">
+            <div class="text-emerald-600 font-bold text-sm">Mọi chỉ số đều khớp & an toàn!</div>
+            <div class="text-xs text-slate-500 mt-1">Không có lô quá hạn hay chênh lệch đối soát.</div>
+          </div>`
+        : alerts.slice(0, 8).map(al => {
+            const color = al.severity === 'high' ? 'border-l-rose-500 bg-rose-50/40' : al.severity === 'medium' ? 'border-l-amber-500 bg-amber-50/40' : 'border-l-indigo-500 bg-indigo-50/40';
+            const badge = al.severity === 'high' ? 'bg-rose-100 text-rose-700' : al.severity === 'medium' ? 'bg-amber-100 text-amber-800' : 'bg-indigo-100 text-indigo-700';
+            const label = al.severity === 'high' ? 'Ưu tiên cao' : al.severity === 'medium' ? 'Cần kiểm tra' : 'Lưu ý kho';
+            const clickAttr = al.lotId
+              ? `onclick="openLotDetailModal('${al.lotId}')"`
+              : (al.category === 'inventory' || al.category === 'purchase')
+              ? `onclick="switchTab('inventory')"` : '';
+            return `
+              <div ${clickAttr} class="pearl-card list-item-opt p-3.5 border-l-4 ${color} cursor-pointer active:scale-[0.99] transition-transform">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="font-bold text-[14px] text-slate-900 leading-snug">${escHtml(al.title)}</div>
+                  <span class="${badge} text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">${label}</span>
+                </div>
+                <div class="text-xs text-slate-600 mt-1">${escHtml(al.desc)}</div>
+              </div>
+            `;
+          }).join('');
+
+      return `
+        ${state.isSample ? `
+          <div class="mb-3 px-3.5 py-2.5 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-2 text-xs">
+            <span class="text-amber-900 font-medium">Đang hiển thị <b>dữ liệu mẫu</b> để bạn test thử đầy đủ tính năng.</span>
+            <button type="button" onclick="confirmClearSample()" class="shrink-0 font-bold text-amber-800 bg-amber-200/70 px-2.5 py-1 rounded-xl">Xóa mẫu</button>
+          </div>
+        ` : ''}
+
+        <!-- Flagship Luxury Glass Hero Card -->
+        <section class="hero-card p-5 text-white mb-4">
+          <div class="flex items-center justify-between gap-3 relative z-10">
+            <div>
+              <div class="text-xs font-semibold text-white/80 uppercase tracking-wider">Tiến độ lô đang chạy</div>
+              <div class="text-3xl font-extrabold tabular-nums mt-1">${fmtNum(activeLots.length)} <span class="text-base font-semibold text-white/85">Lô đang mở</span></div>
+              <div class="text-xs text-white/80 mt-1 tabular-nums">Đã xuất Ba Mẹ: <b>${fmtNum(totalExportedActive)}</b> / ${fmtNum(totalCutActive)} bộ cắt</div>
+            </div>
+            <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+              <svg width="64" height="64" class="-rotate-90">
+                <circle cx="32" cy="32" r="${r}" stroke="rgba(255,255,255,0.22)" stroke-width="5.5" fill="none"/>
+                <circle cx="32" cy="32" r="${r}" stroke="#ffffff" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${dashOffset}"/>
+              </svg>
+              <span class="absolute text-xs font-extrabold tabular-nums">${pctDone}%</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 mt-4 relative z-10">
+            <button type="button" onclick="switchTab('lots')" class="hero-tile p-3 text-left">
+              <div class="text-[11px] text-white/80 font-medium">Cảnh báo quá hạn / lệch</div>
+              <div class="text-xl font-extrabold tabular-nums mt-0.5">${overdueCount + anomalyCount} <span class="text-xs font-normal text-white/80">cảnh báo</span></div>
+            </button>
+            <button type="button" onclick="switchTab('inventory')" class="hero-tile p-3 text-left">
+              <div class="text-[11px] text-white/80 font-medium">Hàng TP chờ đối soát</div>
+              <div class="text-xl font-extrabold tabular-nums mt-0.5">${pendingPO} <span class="text-xs font-normal text-white/80">phiếu</span></div>
+            </button>
+          </div>
+        </section>
+
+        <!-- 4 Quick Status Cards -->
+        <section class="grid grid-cols-2 gap-3 mb-5">
+          <button type="button" onclick="lotStatusFilter='alert';switchTab('lots')" class="pearl-card p-3.5 text-left active:scale-[0.98] transition-transform">
+            <div class="w-9 h-9 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center font-extrabold text-base mb-2">!</div>
+            <div class="text-xs font-semibold text-slate-500">Quá hạn &gt;${state.settings.maxDaysTailor} ngày</div>
+            <div class="text-2xl font-extrabold text-rose-600 tabular-nums mt-0.5">${overdueCount} <span class="text-xs font-semibold text-slate-500">mục</span></div>
+          </button>
+          <button type="button" onclick="lotStatusFilter='alert';switchTab('lots')" class="pearl-card p-3.5 text-left active:scale-[0.98] transition-transform">
+            <div class="w-9 h-9 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center font-extrabold text-base mb-2">△</div>
+            <div class="text-xs font-semibold text-slate-500">Rớt bất thường / Lệch</div>
+            <div class="text-2xl font-extrabold text-amber-600 tabular-nums mt-0.5">${anomalyCount} <span class="text-xs font-semibold text-slate-500">cảnh báo</span></div>
+          </button>
+          <button type="button" onclick="switchTab('lots')" class="pearl-card p-3.5 text-left active:scale-[0.98] transition-transform">
+            <div class="w-9 h-9 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center font-extrabold text-base mb-2">◆</div>
+            <div class="text-xs font-semibold text-slate-500">Lô đang nợ phụ liệu</div>
+            <div class="text-2xl font-extrabold text-purple-600 tabular-nums mt-0.5">${debtAccLots} <span class="text-xs font-semibold text-slate-500">lô</span></div>
+          </button>
+          <button type="button" onclick="switchTab('ai')" class="pearl-card p-3.5 text-left active:scale-[0.98] transition-transform">
+            <div class="w-9 h-9 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center font-extrabold text-base mb-2">✦</div>
+            <div class="text-xs font-semibold text-slate-500">Trợ lý AI Xưởng May</div>
+            <div class="text-sm font-extrabold text-indigo-700 mt-1.5">Nhập nhanh & Kiểm toán →</div>
+          </button>
+        </section>
+
+        <!-- Alerts Feed -->
+        <div class="flex items-center justify-between mb-2.5 px-1">
+          <h2 class="text-[15px] font-extrabold text-slate-900">Cảnh báo cần kiểm tra (${alerts.length})</h2>
+          <button type="button" onclick="openSettingsModal('thresholds')" class="text-xs font-bold" style="color:var(--accent-text)">Chỉnh mốc cảnh báo ⚙</button>
+        </div>
+        <div class="space-y-2.5 mb-5">${alertHtml}</div>
+
+        <!-- Audit Log Preview (Owner) -->
+        ${currentRole === 'owner' ? `
+          <div class="flex items-center justify-between mb-2 px-1">
+            <h2 class="text-[15px] font-extrabold text-slate-900">Nhật ký chống "xào" số liệu</h2>
+            <button type="button" onclick="openAuditLogModal()" class="text-xs font-bold" style="color:var(--accent-text)">Xem tất cả →</button>
+          </div>
+          <div class="pearl-card p-3.5 space-y-2">
+            ${(state.auditLogs || []).slice(0, 4).map(l => `
+              <div class="text-xs flex items-start justify-between gap-2 pb-2 border-b border-slate-100 last:border-0 last:pb-0">
+                <div><span class="font-bold text-slate-800">${escHtml(l.role)}:</span> <span class="text-slate-600">${escHtml(l.action)}</span></div>
+                <span class="text-[10px] text-slate-400 shrink-0 tabular-nums">${new Date(l.time).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}</span>
+              </div>
+            `).join('') || '<div class="text-xs text-slate-400">Chưa có nhật ký nào.</div>'}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    // --- TAB 2: LOTS (LÔ HÀNG & ĐỐI SOÁT CHÉO 4 KHÂU) ---
+    function renderLotsTab() {
+      const filtered = (state.lots || []).filter(lot => {
+        const st = computeLotStats(lot);
+        if (lotStatusFilter === 'active' && st.status !== 'active') return false;
+        if (lotStatusFilter === 'alert' && !st.hasAlert) return false;
+        if (lotStatusFilter === 'done' && st.status !== 'done') return false;
+        const hay = `${lot.code} ${st.prod.name} ${st.prod.code} ${lot.fabricName} ${lot.fabricSupplier} ${(lot.assignments||[]).map(a=>a.tailorName).join(' ')}`;
+        return smartMatch(hay, lotSearchQuery);
+      });
+
+      const cards = filtered.length === 0
+        ? `<div class="pearl-card p-8 text-center text-sm text-slate-500">Không tìm thấy lô hàng nào khớp bộ lọc.</div>`
+        : filtered.map(lot => {
+            const st = computeLotStats(lot);
+            return `
+              <div onclick="openLotDetailModal('${lot.id}')" class="pearl-card list-item-opt p-4 cursor-pointer active:scale-[0.99] transition-transform">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="text-[15px] font-extrabold text-slate-900">${escHtml(lot.code)}</span>
+                      <span class="text-xs font-bold px-2 py-0.5 rounded-full ${st.status==='done' ? 'bg-emerald-100 text-emerald-700' : 'accent-badge'}">${st.status==='done' ? 'Hoàn tất' : 'Đang chạy'}</span>
+                      ${st.hasAlert ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">Có cảnh báo</span>` : ''}
+                      ${st.debtAccCount > 0 ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700">Nợ phụ liệu</span>` : ''}
+                    </div>
+                    <div class="text-xs font-semibold text-slate-600 mt-1">${escHtml(st.prod.name)} • ${fmtDate(lot.cutDate)}</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">${lot.fabricRolls} cây ${escHtml(lot.fabricName)} (${escHtml(lot.fabricSupplier)})</div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="text-xs text-slate-400">Rớt</div>
+                    <div class="text-sm font-extrabold tabular-nums ${st.defectPct > st.allowedPct ? 'text-rose-600' : 'text-slate-700'}">${st.totalDefect} <span class="text-[11px] font-medium">(${st.defectPct.toFixed(1)}%)</span></div>
+                  </div>
+                </div>
+
+                <!-- 4-Stage Cross-Check Mini Strip -->
+                <div class="grid grid-cols-4 gap-1.5 mt-3 pt-3 border-t border-slate-100 text-center">
+                  <div class="bg-slate-50 rounded-xl py-1.5 px-1">
+                    <div class="text-[10px] text-slate-500 font-medium">1. Cắt</div>
+                    <div class="text-xs font-extrabold text-slate-900 tabular-nums">${fmtNum(st.cutQty)}</div>
+                  </div>
+                  <div class="bg-slate-50 rounded-xl py-1.5 px-1">
+                    <div class="text-[10px] text-slate-500 font-medium">2. Nhận thợ</div>
+                    <div class="text-xs font-extrabold text-slate-900 tabular-nums">${fmtNum(st.totalGood)}<span class="text-[10px] text-slate-400">/${fmtNum(st.totalAssigned)}</span></div>
+                  </div>
+                  <div class="bg-slate-50 rounded-xl py-1.5 px-1">
+                    <div class="text-[10px] text-slate-500 font-medium">3. Làm nút</div>
+                    <div class="text-xs font-extrabold tabular-nums ${lot.needsButton ? (st.buttonDiff!==0 ? 'text-amber-600' : 'text-indigo-700') : 'text-slate-400'}">${lot.needsButton ? fmtNum(st.buttonChecked) : 'Không'}</div>
+                  </div>
+                  <div class="bg-slate-50 rounded-xl py-1.5 px-1">
+                    <div class="text-[10px] text-slate-500 font-medium">4. Ba Mẹ</div>
+                    <div class="text-xs font-extrabold text-emerald-700 tabular-nums">${fmtNum(st.exportedToParents)}</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      return `
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="seg-track grid grid-cols-4 flex-1">
+            <button type="button" onclick="lotStatusFilter='all';renderCurrentTab()" class="seg-btn py-2 ${lotStatusFilter==='all'?'active':''}">Tất cả</button>
+            <button type="button" onclick="lotStatusFilter='active';renderCurrentTab()" class="seg-btn py-2 ${lotStatusFilter==='active'?'active':''}">Đang chạy</button>
+            <button type="button" onclick="lotStatusFilter='alert';renderCurrentTab()" class="seg-btn py-2 ${lotStatusFilter==='alert'?'active':''}">Cảnh báo</button>
+            <button type="button" onclick="lotStatusFilter='done';renderCurrentTab()" class="seg-btn py-2 ${lotStatusFilter==='done'?'active':''}">Xong</button>
+          </div>
+          <button type="button" onclick="openProductsModal()" class="pearl-card px-3 py-2.5 text-xs font-bold text-slate-700 shrink-0">Định mức BOM</button>
+        </div>
+
+        <div class="clearable-wrap mb-3.5">
+          <input type="text" id="lotSearchInput" value="${escHtml(lotSearchQuery)}" oninput="lotSearchQuery=this.value;renderLotsListOnly()" placeholder="Tìm mã lô, mẫu đồ, tên thợ, NCC vải..." class="w-full bg-white border border-slate-200 rounded-2xl px-4 py-2.5 text-sm shadow-sm focus:outline-none focus:border-blue-500" />
+          <button type="button" class="clear-btn" aria-label="Xóa tìm kiếm">✕</button>
+        </div>
+
+        <div id="lotsListContainer" class="space-y-3">${cards}</div>
+      `;
+    }
+
+    function renderLotsListOnly() {
+      const container = document.getElementById('lotsListContainer');
+      if (!container) return;
+      const tmp = document.createElement('div');
+      tmp.innerHTML = renderLotsTab();
+      const fresh = tmp.querySelector('#lotsListContainer');
+      if (fresh) container.innerHTML = fresh.innerHTML;
+    }
+
+    // --- TAB 3: INVENTORY & TP PURCHASES ---
+    function renderInventoryTab() {
+      const fabrics = (state.inventory || []).filter(i => i.type === 'fabric' && smartMatch(`${i.name} ${i.supplier}`, invSearchQuery));
+      const accs = (state.inventory || []).filter(i => i.type === 'accessory' && smartMatch(`${i.name} ${i.supplier}`, invSearchQuery));
+      const pos = (state.purchases || []).filter(p => smartMatch(`${p.itemName} ${p.buyer} ${p.supplier}`, invSearchQuery));
+
+      const renderInvCard = (item) => {
+        const isLow = item.stock <= item.minStock || item.manualLowAlert;
+        return `
+          <div class="pearl-card list-item-opt p-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-bold text-sm text-slate-900">${escHtml(item.name)}</span>
+                ${isLow ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">Sắp hết / Báo thiếu</span>` : ''}
+              </div>
+              <div class="text-xs text-slate-500 mt-0.5">NCC: ${escHtml(item.supplier)} • Giá: ${fmtMoney(item.unitPrice)}/${escHtml(item.unit)}</div>
+              ${item.alertNote ? `<div class="text-[11px] text-rose-600 font-medium mt-0.5">Ghi chú: ${escHtml(item.alertNote)}</div>` : ''}
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-lg font-extrabold tabular-nums ${isLow ? 'text-rose-600' : 'text-slate-900'}">${fmtNum(item.stock)} <span class="text-xs font-semibold text-slate-500">${escHtml(item.unit)}</span></div>
+              <div class="flex items-center gap-1 mt-1 justify-end">
+                <button type="button" onclick="toggleManualLowAlert('${item.id}')" class="text-[11px] font-bold px-2 py-1 rounded-lg ${item.manualLowAlert ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-600'}">${item.manualLowAlert ? 'Bỏ báo thiếu' : 'Báo thiếu'}</button>
+                <button type="button" onclick="openEditInventoryModal('${item.id}')" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-slate-100 text-slate-700">Sửa</button>
+              </div>
+            </div>
+          </div>
+        `;
+      };
+
+      const renderPOCard = (po) => {
+        const badge = po.status === 'pending'
+          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Chờ nhà kiểm đếm</span>`
+          : po.status === 'mismatch'
+          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">Lệch số lượng!</span>`
+          : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Đã khớp & nhập kho</span>`;
+        return `
+          <div class="pearl-card list-item-opt p-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-bold text-sm text-slate-900">${escHtml(po.itemName)}</span>
+                  ${badge}
+                </div>
+                <div class="text-xs text-slate-500 mt-0.5">${fmtDate(po.date)} • ${escHtml(po.buyer)} mua tại ${escHtml(po.supplier)}</div>
+                <div class="text-xs font-semibold text-slate-700 mt-1 tabular-nums">Báo mua: <b>${fmtNum(po.qtyBought)} ${escHtml(po.unit)}</b> ${po.qtyReceived != null ? `• Thực nhận: <b class="${po.qtyReceived < po.qtyBought ? 'text-rose-600' : 'text-emerald-700'}">${fmtNum(po.qtyReceived)} ${escHtml(po.unit)}</b>` : ''} • Tiền: ${fmtMoney(po.totalCost)}</div>
+                ${po.note ? `<div class="text-[11px] text-slate-500 mt-0.5">${escHtml(po.note)}</div>` : ''}
+              </div>
+              ${po.status === 'pending' ? `<button type="button" onclick="openReceivePOModal('${po.id}')" class="btn-primary text-xs font-bold px-3 py-2 rounded-xl shrink-0">Kiểm nhận</button>` : ''}
+            </div>
+          </div>
+        `;
+      };
+
+      return `
+        <div class="seg-track grid grid-cols-2 mb-3">
+          <button type="button" onclick="invSubTab='stock';renderCurrentTab()" class="seg-btn py-2 ${invSubTab==='stock'?'active':''}">Tồn kho Vải & Phụ liệu</button>
+          <button type="button" onclick="invSubTab='purchases';renderCurrentTab()" class="seg-btn py-2 ${invSubTab==='purchases'?'active':''}">Mua hàng TP & Đối soát (${state.purchases.filter(p=>p.status==='pending').length})</button>
+        </div>
+
+        <div class="clearable-wrap mb-3.5">
+          <input type="text" value="${escHtml(invSearchQuery)}" oninput="invSearchQuery=this.value;renderCurrentTab()" placeholder="Tìm tên vải, phụ liệu, nhà cung cấp..." class="w-full bg-white border border-slate-200 rounded-2xl px-4 py-2.5 text-sm shadow-sm focus:outline-none focus:border-blue-500" />
+          <button type="button" class="clear-btn" aria-label="Xóa tìm kiếm">✕</button>
+        </div>
+
+        ${invSubTab === 'stock' ? `
+          <div class="flex items-center justify-between mb-2 px-1">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Kho Vải (${fabrics.length})</h3>
+            <button type="button" onclick="openNewInventoryModal('fabric')" class="text-xs font-bold" style="color:var(--accent-text)">+ Thêm vải</button>
+          </div>
+          <div class="space-y-2.5 mb-4">${fabrics.map(renderInvCard).join('') || '<div class="pearl-card p-4 text-xs text-slate-400 text-center">Chưa có mặt hàng vải nào.</div>'}</div>
+
+          <div class="flex items-center justify-between mb-2 px-1">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Kho Phụ Liệu (${accs.length})</h3>
+            <button type="button" onclick="openNewInventoryModal('accessory')" class="text-xs font-bold" style="color:var(--accent-text)">+ Thêm phụ liệu</button>
+          </div>
+          <div class="space-y-2.5">${accs.map(renderInvCard).join('') || '<div class="pearl-card p-4 text-xs text-slate-400 text-center">Chưa có phụ liệu nào.</div>'}</div>
+        ` : `
+          <div class="flex items-center justify-between mb-2.5 px-1">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Phiếu mua từ Thành Phố</h3>
+            <button type="button" onclick="openNewPOModal()" class="btn-primary text-xs font-bold px-3 py-1.5 rounded-xl">+ Báo mua hàng TP</button>
+          </div>
+          <div class="space-y-2.5">${pos.map(renderPOCard).join('') || '<div class="pearl-card p-6 text-xs text-slate-400 text-center">Chưa có phiếu mua hàng nào.</div>'}</div>
+        `}
+      `;
+    }
+
+    // --- TAB 4: PAYROLL (CÔNG THỢ MAY & CÔNG NỢ BA MẸ) ---
+    function renderPayrollTab() {
+      // Compute Tailor Payroll for selected month
+      const tailorMap = {};
+      (state.tailors || []).forEach(t => {
+        tailorMap[t.id] = { id: t.id, name: t.name, phone: t.phone, goodQty: 0, defectQty: 0, wage: 0, advance: 0, bonus: 0, fine: 0, details: [] };
+      });
+
+      (state.lots || []).forEach(lot => {
+        const prod = getProduct(lot.productId);
+        (lot.assignments || []).forEach(a => {
+          if (!tailorMap[a.tailorId]) {
+            tailorMap[a.tailorId] = { id: a.tailorId, name: a.tailorName, phone: '', goodQty: 0, defectQty: 0, wage: 0, advance: 0, bonus: 0, fine: 0, details: [] };
+          }
+          (a.returns || []).forEach(r => {
+            if (!payrollMonth || String(r.date || '').startsWith(payrollMonth)) {
+              const g = Number(r.qtyGood) || 0;
+              const d = Number(r.qtyDefect) || 0;
+              const lineWage = g * (Number(prod.tailorPrice) || 0);
+              tailorMap[a.tailorId].goodQty += g;
+              tailorMap[a.tailorId].defectQty += d;
+              tailorMap[a.tailorId].wage += lineWage;
+              tailorMap[a.tailorId].details.push(`${lot.code} (${prod.name}): ${g} bộ x ${fmtNum(prod.tailorPrice)}đ = ${fmtMoney(lineWage)} (rớt ${d})`);
+            }
+          });
+        });
+      });
+
+      (state.tailorAdvances || []).forEach(ad => {
+        if (!payrollMonth || String(ad.date || '').startsWith(payrollMonth)) {
+          if (tailorMap[ad.tailorId]) {
+            if (ad.type === 'bonus') tailorMap[ad.tailorId].bonus += Number(ad.amount) || 0;
+            else if (ad.type === 'fine') tailorMap[ad.tailorId].fine += Number(ad.amount) || 0;
+            else tailorMap[ad.tailorId].advance += Number(ad.amount) || 0;
+          }
+        }
+      });
+
+      const tailorRows = Object.values(tailorMap);
+      const totalPayrollNet = tailorRows.reduce((s, r) => s + (r.wage + r.bonus - r.advance - r.fine), 0);
+
+      // Parents Debt
+      let totalGoodsSentValue = 0;
+      let totalGoodsSentQty = 0;
+      const exportList = [];
+      (state.lots || []).forEach(lot => {
+        const prod = getProduct(lot.productId);
+        (lot.exportsToParents || []).forEach(ex => {
+          const val = (Number(ex.qty) || 0) * (Number(ex.unitPrice) || Number(prod.sellPrice) || 0);
+          totalGoodsSentQty += Number(ex.qty) || 0;
+          totalGoodsSentValue += val;
+          exportList.push({ ...ex, lotCode: lot.code, prodName: prod.name, totalVal: val });
+        });
+      });
+      const totalParentsPaid = (state.parentPayments || []).reduce((s, p) => s + (Number(p.amount) || 0), 0);
+      const parentsRemain = totalGoodsSentValue - totalParentsPaid;
+
+      return `
+        <div class="seg-track grid grid-cols-2 mb-3.5">
+          <button type="button" onclick="payrollSubTab='tailors';renderCurrentTab()" class="seg-btn py-2 ${payrollSubTab==='tailors'?'active':''}">Lương Thợ May</button>
+          <button type="button" onclick="payrollSubTab='parents';renderCurrentTab()" class="seg-btn py-2 ${payrollSubTab==='parents'?'active':''}">Tiền Hàng Ba Mẹ</button>
+        </div>
+
+        ${payrollSubTab === 'tailors' ? `
+          <div class="pearl-card p-4 mb-3.5 flex items-center justify-between gap-3 flex-wrap">
+            <div>
+              <div class="text-xs font-semibold text-slate-500">Tổng thực lãnh kỳ này</div>
+              <div class="text-2xl font-extrabold tabular-nums mt-0.5" style="color:var(--accent-text)">${fmtMoney(totalPayrollNet)}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="month" value="${payrollMonth}" onchange="payrollMonth=this.value;renderCurrentTab()" class="bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-700" />
+              <button type="button" onclick="openNewAdvanceModal()" class="btn-primary text-xs font-bold px-3 py-2 rounded-xl">+ Ứng / Thưởng</button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${tailorRows.map(t => {
+              const net = t.wage + t.bonus - t.advance - t.fine;
+              const pct = (t.goodQty + t.defectQty) > 0 ? ((t.defectQty / (t.goodQty + t.defectQty)) * 100).toFixed(1) : '0.0';
+              return `
+                <div class="pearl-card p-4">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="font-extrabold text-[15px] text-slate-900">${escHtml(t.name)}</div>
+                      <div class="text-xs text-slate-500 mt-0.5 tabular-nums">Đạt: <b>${fmtNum(t.goodQty)}</b> bộ • Rớt: <b class="${Number(pct) > state.settings.defaultDefectPct ? 'text-rose-600' : 'text-slate-700'}">${fmtNum(t.defectQty)} (${pct}%)</b></div>
+                    </div>
+                    <div class="text-right">
+                      <div class="text-[11px] text-slate-400">Thực lãnh</div>
+                      <div class="text-base font-extrabold text-emerald-700 tabular-nums">${fmtMoney(net)}</div>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 mt-2.5 pt-2.5 border-t border-slate-100 text-xs tabular-nums">
+                    <div><span class="text-slate-400 block text-[10px]">Công may</span><b>${fmtMoney(t.wage)}</b></div>
+                    <div><span class="text-slate-400 block text-[10px]">Đã ứng/Trừ</span><b class="text-rose-600">-${fmtMoney(t.advance + t.fine)}</b></div>
+                    <div><span class="text-slate-400 block text-[10px]">Thưởng</span><b class="text-emerald-600">+${fmtMoney(t.bonus)}</b></div>
+                  </div>
+                  <div class="mt-3 flex items-center justify-end gap-2">
+                    <button type="button" onclick="copyTailorZalo('${t.id}')" class="accent-badge text-xs font-bold px-3 py-1.5 rounded-xl">Copy phiếu Zalo</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div class="mt-3 text-center">
+            <button type="button" onclick="openManageTailorsModal()" class="text-xs font-bold text-slate-600 underline">Quản lý danh sách Thợ May</button>
+          </div>
+        ` : `
+          <div class="hero-card p-5 text-white mb-4">
+            <div class="text-xs font-semibold text-white/80 uppercase tracking-wider">Công nợ tiền hàng Ba Mẹ</div>
+            <div class="text-3xl font-extrabold tabular-nums mt-1">${fmtMoney(parentsRemain)}</div>
+            <div class="grid grid-cols-2 gap-2.5 mt-3">
+              <div class="hero-tile p-2.5">
+                <div class="text-[11px] text-white/80">Tổng giao (${fmtNum(totalGoodsSentQty)} bộ)</div>
+                <div class="text-sm font-extrabold tabular-nums mt-0.5">${fmtMoney(totalGoodsSentValue)}</div>
+              </div>
+              <div class="hero-tile p-2.5">
+                <div class="text-[11px] text-white/80">Ba Mẹ đã chuyển về</div>
+                <div class="text-sm font-extrabold tabular-nums mt-0.5">${fmtMoney(totalParentsPaid)}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between mb-2.5 px-1">
+            <h3 class="text-sm font-extrabold text-slate-900">Lịch sử Ba Mẹ chuyển tiền</h3>
+            <button type="button" onclick="openNewParentPaymentModal()" class="btn-primary text-xs font-bold px-3 py-1.5 rounded-xl">+ Ghi nhận tiền về</button>
+          </div>
+          <div class="space-y-2 mb-4">
+            ${(state.parentPayments || []).map(p => `
+              <div class="pearl-card p-3.5 flex items-center justify-between">
+                <div>
+                  <div class="text-sm font-bold text-emerald-700 tabular-nums">+${fmtMoney(p.amount)}</div>
+                  <div class="text-xs text-slate-500">${fmtDate(p.date)} • ${escHtml(p.note || 'Chuyển tiền hàng')}</div>
+                </div>
+                <button type="button" onclick="deleteParentPayment('${p.id}')" class="text-xs text-rose-500 font-bold px-2 py-1">Xóa</button>
+              </div>
+            `).join('') || '<div class="pearl-card p-4 text-xs text-slate-400 text-center">Chưa có đợt chuyển tiền nào.</div>'}
+          </div>
+
+          <h3 class="text-sm font-extrabold text-slate-900 mb-2 px-1">Chi tiết hàng đã xuất lên Ba Mẹ</h3>
+          <div class="space-y-2">
+            ${exportList.map(ex => `
+              <div class="pearl-card p-3 flex items-center justify-between text-xs">
+                <div>
+                  <div class="font-bold text-slate-800">${escHtml(ex.lotCode)} • ${escHtml(ex.prodName)}</div>
+                  <div class="text-slate-500">${fmtDate(ex.date)} • ${fmtNum(ex.qty)} bộ x ${fmtMoney(ex.unitPrice)}</div>
+                </div>
+                <div class="font-extrabold text-slate-900 tabular-nums">${fmtMoney(ex.totalVal)}</div>
+              </div>
+            `).join('') || '<div class="pearl-card p-4 text-xs text-slate-400 text-center">Chưa xuất lô nào lên Ba Mẹ.</div>'}
+          </div>
+        `}
+      `;
+    }
+
+    // --- TAB 5: AI ASSISTANT (OFFICE PRO 3-KEY ARCHITECTURE) ---
+    function renderAiTab() {
+      const configuredCount = (aiKeys || []).filter(k => k && k.trim()).length;
+      return `
+        <div class="pearl-card p-4 mb-3.5">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <div class="text-[15px] font-extrabold text-slate-900 flex items-center gap-1.5">✦ Trợ lý AI Xưởng May</div>
+              <div class="text-xs mt-0.5 ${configuredCount > 0 ? 'text-emerald-600 font-semibold' : 'text-amber-600 font-semibold'}">
+                ${configuredCount > 0 ? `Gemini AI • Đã gắn ${configuredCount}/3 API Key` : 'Chưa gắn Gemini API Key — Bấm Cài đặt để nhập'}
+              </div>
+            </div>
+            <button type="button" onclick="openSettingsModal('ai')" class="accent-badge text-xs font-bold px-3 py-1.5 rounded-xl">Cấu hình 3 Key</button>
+          </div>
+
+          <!-- Quick Entry Box (Zalo / Voice / Image) -->
+          <div class="clearable-wrap textarea-wrap mb-2.5">
+            <textarea id="aiQuickInput" rows="3" placeholder="Dán tin nhắn Zalo, bấm Mic đọc, hoặc chọn ảnh sổ tay...&#10;VD: Cắt mẫu Pijama gấu 15 cây vải NCC Tuấn ra 800 bộ, giao cô Lan 200 bộ nợ con gấu. Duy mua 5kg thun." class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3 text-sm focus:outline-none focus:border-blue-500"></textarea>
+            <button type="button" class="clear-btn" aria-label="Xóa nội dung">✕</button>
+          </div>
+
+          ${aiPendingImageBase64 ? `
+            <div class="mb-2.5 p-2 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <img src="${aiPendingImageBase64}" class="w-10 h-10 rounded-xl object-cover border border-white" alt="Ảnh sổ tay" />
+                <span class="text-xs font-bold text-indigo-800">Đã đính kèm ảnh sổ tay (nén 960px)</span>
+              </div>
+              <button type="button" onclick="aiPendingImageBase64=null;renderCurrentTab()" class="w-7 h-7 rounded-full bg-white text-slate-600 font-bold text-xs">✕</button>
+            </div>
+          ` : ''}
+
+          <div class="flex items-center gap-2">
+            <button type="button" id="micBtn" onclick="toggleVoiceInput()" class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 ${isRecording ? 'mic-recording' : ''}" title="Đọc giọng nói tiếng Việt">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            </button>
+            <button type="button" onclick="document.getElementById('aiImageInput').click()" class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0" title="Chụp hoặc chọn ảnh sổ tay">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+            </button>
+            <button type="button" onclick="runAiQuickExtract()" class="btn-primary flex-1 h-11 rounded-2xl font-bold text-sm">AI Bóc tách & Xem nhanh</button>
+          </div>
+        </div>
+
+        <!-- 3 Instant AI Smart Actions -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4">
+          <button type="button" onclick="runAiAudit()" class="pearl-card p-3.5 text-left active:scale-[0.98] transition-transform">
+            <div class="text-xs font-extrabold text-rose-600 mb-0.5">✦ AI Kiểm toán xưởng</div>
+            <div class="text-[11px] text-slate-500">Soi thợ rớt sát ngưỡng, lệch 4 khâu & vải NCC lỗi</div>
+          </button>
+          <button type="button" onclick="runAiForecastPurchase()" class="pearl-card p-3.5 text-left active:scale-[0.98] transition-transform">
+            <div class="text-xs font-extrabold text-indigo-600 mb-0.5">✦ AI Lên đơn cho Duy</div>
+            <div class="text-[11px] text-slate-500">Gom kho sắp hết + lô nợ phụ liệu, soạn tin Zalo</div>
+          </button>
+          <button type="button" onclick="runAiChatPrompt('Tổng kết nhanh tình hình xưởng hôm nay: tổng tiền công tạm tính, lô nào cần giục nhất và lời lỗ sơ bộ?')" class="pearl-card p-3.5 text-left active:scale-[0.98] transition-transform">
+            <div class="text-xs font-extrabold text-emerald-600 mb-0.5">✦ Báo cáo nhanh chủ xưởng</div>
+            <div class="text-[11px] text-slate-500">Tóm tắt công may, tồn kho & lô cần giục</div>
+          </button>
+        </div>
+
+        <!-- AI Chat / Analysis Output -->
+        <div class="pearl-card p-4">
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="text-sm font-extrabold text-slate-900">Hỏi đáp trực tiếp với Sổ Xưởng</h3>
+            ${aiChatHistory.length ? `<button type="button" onclick="aiChatHistory=[];renderCurrentTab()" class="text-xs font-bold text-slate-400">Xóa lịch sử</button>` : ''}
+          </div>
+          <div id="aiChatBox" class="space-y-2.5 max-h-80 overflow-y-auto mb-3 pr-1">
+            ${aiChatHistory.length === 0
+              ? `<div class="text-xs text-slate-400 text-center py-4">Bấm 1 trong 3 nút phân tích phía trên hoặc gõ câu hỏi bên dưới (vd: "Tháng này ai may ít rớt nhất?").</div>`
+              : aiChatHistory.map(m => `
+                <div class="${m.role==='user' ? 'ml-8 bg-blue-600 text-white' : 'mr-4 bg-slate-100 text-slate-800'} rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-wrap">
+                  ${escHtml(m.text)}
+                  ${m.role==='ai' ? `<div class="mt-2 pt-1.5 border-t border-slate-200/70 flex justify-end"><button type="button" onclick="copyText(aiChatHistory[${aiChatHistory.indexOf(m)}].text,'Đã copy nội dung AI!')" class="text-[11px] font-bold text-blue-600">Copy gửi Zalo</button></div>` : ''}
+                </div>
+              `).join('')}
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="clearable-wrap flex-1">
+              <input type="text" id="aiChatInput" placeholder="Hỏi AI về số liệu xưởng..." onkeydown="if(event.key==='Enter')sendAiChatInput()" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-blue-500" />
+              <button type="button" class="clear-btn" aria-label="Xóa câu hỏi">✕</button>
+            </div>
+            <button type="button" onclick="sendAiChatInput()" class="btn-primary px-4 h-10 rounded-2xl font-bold text-xs shrink-0">Gửi</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. LOT DETAIL TIMELINE & 4-STAGE CROSS-CHECK MODAL
+    // =========================================================================
+    function openLotDetailModal(lotId) {
+      const lot = state.lots.find(l => l.id === lotId);
+      if (!lot) return;
+      const st = computeLotStats(lot);
+
+      const assignHtml = (lot.assignments || []).map(a => {
+        const good = (a.returns || []).reduce((s, r) => s + (Number(r.qtyGood) || 0), 0);
+        const def = (a.returns || []).reduce((s, r) => s + (Number(r.qtyDefect) || 0), 0);
+        const rem = Math.max(0, (Number(a.qtyAssigned) || 0) - good - def);
+        const days = daysBetween(a.assignDate);
+        const isOver = rem > 0 && days >= state.settings.maxDaysTailor;
+        return `
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 mb-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-bold text-sm text-slate-900">${escHtml(a.tailorName)} <span class="text-xs font-normal text-slate-500">(${fmtDate(a.assignDate)} • ${days} ngày)</span></div>
+                <div class="text-xs text-slate-600 mt-0.5 tabular-nums">Giao: <b>${a.qtyAssigned}</b> • Đạt: <b class="text-emerald-700">${good}</b> • Rớt: <b class="text-rose-600">${def}</b> • Còn giữ: <b class="${isOver?'text-rose-600':''}">${rem}</b></div>
+                ${a.accessoryStatus === 'debt' ? `<div class="text-[11px] font-bold text-purple-700 mt-1">⚠ ${escHtml(a.accessoryDebtNote || 'Đang nợ phụ liệu')} <button type="button" onclick="clearAccessoryDebt('${lot.id}','${a.id}')" class="ml-1 underline text-emerald-700">Đã giao bù</button></div>` : ''}
+              </div>
+              <button type="button" onclick="openReturnFromTailorModal('${lot.id}','${a.id}')" class="accent-badge text-[11px] font-bold px-2.5 py-1.5 rounded-xl shrink-0">+ Nhận trả</button>
+            </div>
+          </div>
+        `;
+      }).join('') || `<div class="text-xs text-slate-400 mb-2">Chưa giao cho thợ nào.</div>`;
+
+      const html = `
+        <!-- 4-Stage Cross-Check Bar -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 mb-3">
+          <div class="text-xs font-extrabold text-slate-700 mb-2">Đối soát chéo 4 khâu (Chống thất thoát)</div>
+          <div class="grid grid-cols-4 gap-1.5 text-center tabular-nums">
+            <div class="bg-white rounded-xl p-2 border border-slate-100">
+              <div class="text-[10px] text-slate-500">1. Cắt</div>
+              <div class="text-sm font-extrabold text-slate-900">${fmtNum(st.cutQty)}</div>
+            </div>
+            <div class="bg-white rounded-xl p-2 border border-slate-100">
+              <div class="text-[10px] text-slate-500">2. Thợ trả</div>
+              <div class="text-sm font-extrabold text-slate-900">${fmtNum(st.totalGood)}</div>
+            </div>
+            <div class="bg-white rounded-xl p-2 border border-slate-100">
+              <div class="text-[10px] text-slate-500">3. Ba Duy</div>
+              <div class="text-sm font-extrabold ${lot.needsButton ? (st.buttonDiff!==0?'text-amber-600':'text-indigo-700') : 'text-slate-400'}">${lot.needsButton ? fmtNum(st.buttonChecked) : 'Không'}</div>
+            </div>
+            <div class="bg-white rounded-xl p-2 border border-slate-100">
+              <div class="text-[10px] text-slate-500">4. Ba Mẹ</div>
+              <div class="text-sm font-extrabold text-emerald-700">${fmtNum(st.exportedToParents)}</div>
+            </div>
+          </div>
+          <div class="mt-2.5 px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between flex-wrap gap-1 ${st.exportMismatch || st.stockDiff!==0 || st.buttonDiff!==0 ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">
+            <span>Rớt: ${st.totalDefect} bộ (${st.defectPct.toFixed(1)}%) • Tồn nhà: ${st.houseStock} bộ</span>
+            <span>${st.exportMismatch || st.stockDiff!==0 || st.buttonDiff!==0 ? '⚠ Có lệch số liệu!' : '✓ Khớp số liệu'}</span>
+          </div>
+        </div>
+
+        <!-- Profit / COGS Strip (Owner) -->
+        ${currentRole === 'owner' ? `
+          <div class="p-3 rounded-2xl bg-indigo-50/70 border border-indigo-100 mb-4 grid grid-cols-3 gap-2 text-center text-xs tabular-nums">
+            <div><span class="text-slate-500 block text-[10px]">Giá vốn/bộ</span><b class="text-slate-900">${fmtMoney(st.unitCogs)}</b></div>
+            <div><span class="text-slate-500 block text-[10px]">Giá giao Ba Mẹ</span><b class="text-indigo-700">${fmtMoney(st.prod.sellPrice)}</b></div>
+            <div><span class="text-slate-500 block text-[10px]">Lời ước tính lô</span><b class="${st.estProfit>=0?'text-emerald-700':'text-rose-600'}">${fmtMoney(st.estProfit)}</b></div>
+          </div>
+        ` : ''}
+
+        <!-- Step 1: Cut -->
+        <div class="mb-4">
+          <div class="text-xs font-extrabold uppercase text-slate-500 mb-1.5">1. Khâu Cắt (${escHtml(lot.cutter)})</div>
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700">
+            Ngày cắt: <b>${fmtDate(lot.cutDate)}</b> • <b>${lot.fabricRolls} cây</b> ${escHtml(lot.fabricName)} (${escHtml(lot.fabricSupplier)}) • Cắt ra: <b>${fmtNum(lot.cutQty)} bộ</b> • Chưa giao thợ: <b>${fmtNum(st.unassignedCut)} bộ</b>
+          </div>
+        </div>
+
+        <!-- Step 2: Assign & Return -->
+        <div class="mb-4">
+          <div class="flex items-center justify-between mb-1.5">
+            <div class="text-xs font-extrabold uppercase text-slate-500">2. Giao & Nhận Thợ May</div>
+            <button type="button" onclick="openAssignTailorModal('${lot.id}')" class="accent-badge text-xs font-bold px-2.5 py-1 rounded-xl">+ Giao thợ</button>
+          </div>
+          ${assignHtml}
+        </div>
+
+        <!-- Step 3: Button Check (3rd Party) -->
+        ${lot.needsButton ? `
+          <div class="mb-4">
+            <div class="flex items-center justify-between mb-1.5">
+              <div class="text-xs font-extrabold uppercase text-slate-500">3. Làm Nút (Ba Duy - Bên thứ 3)</div>
+              <button type="button" onclick="openButtonCheckModal('${lot.id}')" class="accent-badge text-xs font-bold px-2.5 py-1 rounded-xl">+ Xác nhận nút</button>
+            </div>
+            <div class="space-y-1.5">
+              ${(lot.buttonChecks || []).map(b => `
+                <div class="p-2.5 rounded-xl bg-slate-50 text-xs flex justify-between">
+                  <span>${fmtDate(b.date)} • ${escHtml(b.checker)}: <b>${fmtNum(b.qtyChecked)} bộ</b> (${escHtml(b.note||'')})</span>
+                </div>
+              `).join('') || '<div class="text-xs text-slate-400">Chưa ghi nhận kiểm đếm bên thứ 3.</div>'}
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- Step 4: Export to Parents -->
+        <div class="mb-4">
+          <div class="flex items-center justify-between mb-1.5">
+            <div class="text-xs font-extrabold uppercase text-slate-500">4. Ủi Đóng Gói & Xuất Ba Mẹ</div>
+            <button type="button" onclick="openExportParentsModal('${lot.id}')" class="btn-primary text-xs font-bold px-2.5 py-1 rounded-xl">+ Xuất Ba Mẹ</button>
+          </div>
+          <div class="space-y-1.5">
+            ${(lot.exportsToParents || []).map(e => `
+              <div class="p-2.5 rounded-xl bg-emerald-50/60 border border-emerald-100 text-xs flex justify-between">
+                <span>${fmtDate(e.date)}: <b>${fmtNum(e.qty)} bộ</b> x ${fmtMoney(e.unitPrice)}</span>
+                <b class="text-emerald-700">${fmtMoney(e.qty * e.unitPrice)}</b>
+              </div>
+            `).join('') || '<div class="text-xs text-slate-400">Chưa xuất hàng lên Ba Mẹ. Hàng đang tồn kho nhà.</div>'}
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+          <button type="button" onclick="confirmDeleteLot('${lot.id}')" class="text-xs font-bold text-rose-600 px-3 py-2 rounded-xl bg-rose-50">Xóa lô này</button>
+          <button type="button" onclick="closeModal()" class="text-xs font-bold text-slate-700 px-4 py-2 rounded-xl bg-slate-100">Đóng</button>
+        </div>
+      `;
+      openModal(`${lot.code} • ${st.prod.name}`, html, `Định mức rớt cho phép: ${st.allowedPct}%`);
+    }
+
+    // =========================================================================
+    // 8. CRUD MODALS (CREATE LOT, ASSIGN, RETURN, BUTTON CHECK, EXPORT, PO, ETC.)
+    // =========================================================================
+    function openQuickActionMenu() {
+      const html = `
+        <div class="grid grid-cols-1 gap-2.5">
+          <button type="button" onclick="openNewLotModal()" class="p-3.5 rounded-2xl bg-blue-50 border border-blue-200 text-left flex items-center justify-between">
+            <div><div class="font-extrabold text-sm text-blue-900">1. Tạo Lô Cắt Mới (Anh Cắt)</div><div class="text-xs text-blue-700">Chọn mẫu BOM, cây vải NCC & số bộ cắt ra</div></div>
+            <span class="text-blue-600 font-bold">→</span>
+          </button>
+          <button type="button" onclick="openNewPOModal()" class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-left flex items-center justify-between">
+            <div><div class="font-extrabold text-sm text-amber-900">2. Báo Mua Hàng Thành Phố (Duy)</div><div class="text-xs text-amber-700">Mua vải/phụ liệu TP về chờ Chị Phượng kiểm nhận</div></div>
+            <span class="text-amber-600 font-bold">→</span>
+          </button>
+          <button type="button" onclick="openNewAdvanceModal()" class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-left flex items-center justify-between">
+            <div><div class="font-extrabold text-sm text-emerald-900">3. Ghi Ứng Tiền / Thưởng Thợ May</div><div class="text-xs text-emerald-700">Tự động trừ vào phiếu lương cuối tháng</div></div>
+            <span class="text-emerald-600 font-bold">→</span>
+          </button>
+          <button type="button" onclick="openNewParentPaymentModal()" class="p-3.5 rounded-2xl bg-purple-50 border border-purple-200 text-left flex items-center justify-between">
+            <div><div class="font-extrabold text-sm text-purple-900">4. Ghi Tiền Ba Mẹ Chuyển Về</div><div class="text-xs text-purple-700">Cập nhật đối soát công nợ bán hàng</div></div>
+            <span class="text-purple-600 font-bold">→</span>
+          </button>
+          <button type="button" onclick="closeModal();switchTab('ai')" class="p-3.5 rounded-2xl bg-slate-900 text-white text-left flex items-center justify-between">
+            <div><div class="font-extrabold text-sm">✦ Nhập Nhanh Bằng AI (Zalo / Mic / Ảnh)</div><div class="text-xs text-slate-300">Đọc hoặc dán tin nhắn, AI tự tách nhiều phiếu</div></div>
+            <span class="font-bold">→</span>
+          </button>
+        </div>
+      `;
+      openModal('Thao tác nhanh', html);
+    }
+
+    function openNewLotModal() {
+      const prodOpts = (state.products || []).map(p => `<option value="${p.id}">${escHtml(p.code)} - ${escHtml(p.name)} ${p.needsButton ? '(Có nút)' : '(Không nút)'}</option>`).join('');
+      const fabOpts = (state.inventory || []).filter(i => i.type === 'fabric').map(f => `<option value="${f.id}">${escHtml(f.name)} — ${escHtml(f.supplier)} (Còn ${f.stock})</option>`).join('');
+      const nextNum = state.lots.length + 10;
+      const html = `
+        <form onsubmit="submitNewLot(event)" class="space-y-3">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-xs font-bold text-slate-600 block mb-1">Mã Lô</label>
+              <div class="clearable-wrap">
+                <input id="nlCode" required value="LÔ #${nextNum}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+                <button type="button" class="clear-btn">✕</button>
+              </div>
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-600 block mb-1">Ngày cắt</label>
+              <input id="nlDate" type="date" required value="${todayISO()}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600 block mb-1">Mã hàng (Định mức BOM)</label>
+            <select id="nlProd" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm bg-white">${prodOpts}</select>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600 block mb-1">Mặt hàng Vải (Kho & NCC)</label>
+            <select id="nlFabric" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm bg-white">${fabOpts}</select>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-xs font-bold text-slate-600 block mb-1">Số cây vải lấy ra</label>
+              <input id="nlRolls" type="number" step="0.5" min="0" required value="10" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-600 block mb-1">Số bộ cắt ra</label>
+              <input id="nlQty" type="number" min="1" required placeholder="VD: 800" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <button type="button" id="nlDeductToggle" onclick="this.classList.toggle('checked')" class="tap-toggle checked w-full justify-center">
+            ✓ Tự động trừ kho vải & phụ liệu theo định mức BOM
+          </button>
+          <button type="submit" class="btn-primary w-full py-3 rounded-2xl font-bold text-sm">Lưu Lô Cắt Mới</button>
+        </form>
+      `;
+      openModal('Tạo Lô Cắt Mới', html);
+    }
+
+    function submitNewLot(e) {
+      e.preventDefault();
+      const code = document.getElementById('nlCode').value.trim();
+      const cutDate = document.getElementById('nlDate').value;
+      const productId = document.getElementById('nlProd').value;
+      const fabricId = document.getElementById('nlFabric').value;
+      const fabricRolls = Number(document.getElementById('nlRolls').value) || 0;
+      const cutQty = Number(document.getElementById('nlQty').value) || 0;
+      const deduct = document.getElementById('nlDeductToggle').classList.contains('checked');
+
+      const prod = getProduct(productId);
+      const fab = state.inventory.find(i => i.id === fabricId);
+
+      const newLot = {
+        id: uid('lot'), code, productId, cutDate, cutter: getRoleObj().name,
+        fabricId, fabricName: fab ? fab.name : 'Vải tự do', fabricSupplier: fab ? fab.supplier : '',
+        fabricRolls, cutQty, needsButton: !!prod.needsButton,
+        assignments: [], buttonChecks: [], exportsToParents: [], houseStockOverride: null, note: ''
+      };
+      state.lots.unshift(newLot);
+
+      if (deduct) {
+        if (fab) fab.stock = Math.max(0, Number(fab.stock) - fabricRolls);
+        (prod.accessories || []).forEach(ac => {
+          const inv = state.inventory.find(i => i.id === ac.itemId);
+          if (inv) inv.stock = Math.max(0, Math.round((inv.stock - cutQty * ac.qtyPerUnit) * 100) / 100);
+        });
+      }
+
+      logAudit(`Tạo ${code} (${prod.name}, ${cutQty} bộ, ${fabricRolls} cây vải)`);
+      saveState();
+      closeModal();
+      showToast(`Đã tạo ${code} (${fmtNum(cutQty)} bộ)!`, 'success');
+      switchTab('lots');
+    }
+
+    function openAssignTailorModal(lotId) {
+      const lot = state.lots.find(l => l.id === lotId);
+      if (!lot) return;
+      const st = computeLotStats(lot);
+      const tOpts = (state.tailors || []).map(t => `<option value="${t.id}">${escHtml(t.name)}</option>`).join('');
+      const html = `
+        <form onsubmit="submitAssignTailor(event,'${lot.id}')" class="space-y-3">
+          <div class="p-2.5 rounded-xl bg-slate-50 text-xs text-slate-600">Chưa giao thợ: <b>${fmtNum(st.unassignedCut)}</b> / ${fmtNum(st.cutQty)} bộ</div>
+          <div>
+            <label class="text-xs font-bold text-slate-600 block mb-1">Chọn Thợ May</label>
+            <select id="asgTailor" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm bg-white">${tOpts}</select>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-xs font-bold text-slate-600 block mb-1">Số lượng giao</label>
+              <input id="asgQty" type="number" min="1" required value="${st.unassignedCut > 0 ? Math.min(200, st.unassignedCut) : 100}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-600 block mb-1">Ngày giao</label>
+              <input id="asgDate" type="date" required value="${todayISO()}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <button type="button" id="asgDebtToggle" onclick="this.classList.toggle('checked');document.getElementById('asgDebtWrap').classList.toggle('hidden')" class="tap-toggle w-full justify-center">
+            ⚠ Đang thiếu / nợ phụ liệu (lấy đồ may trước, giao phụ liệu sau)
+          </button>
+          <div id="asgDebtWrap" class="hidden">
+            <label class="text-xs font-bold text-slate-600 block mb-1">Ghi chú phụ liệu đang nợ</label>
+            <div class="clearable-wrap">
+              <input id="asgDebtNote" placeholder="VD: Nợ 200 hình Con Gấu..." class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+              <button type="button" class="clear-btn">✕</button>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary w-full py-3 rounded-2xl font-bold text-sm">Xác nhận Giao Thợ</button>
+        </form>
+      `;
+      openModal(`Giao Thợ May — ${lot.code}`, html);
+    }
+
+    function submitAssignTailor(e, lotId) {
+      e.preventDefault();
+      const lot = state.lots.find(l => l.id === lotId);
+      if (!lot) return;
+      const tailorId = document.getElementById('asgTailor').value;
+      const tailor = state.tailors.find(t => t.id === tailorId);
+      const qtyAssigned = Number(document.getElementById('asgQty').value) || 0;
+      const assignDate = document.getElementById('asgDate').value;
+      const isDebt = document.getElementById('asgDebtToggle').classList.contains('checked');
+      const debtNote = document.getElementById('asgDebtNote').value.trim();
+
+      lot.assignments.push({
+        id: uid('asg'), tailorId, tailorName: tailor ? tailor.name : 'Thợ may',
+        assignDate, qtyAssigned,
+        accessoryStatus: isDebt ? 'debt' : 'ok',
+        accessoryDebtNote: isDebt ? (debtNote || 'Thiếu phụ liệu') : '',
+        returns: []
+      });
+      logAudit(`Giao ${lot.code} cho ${tailor ? tailor.name : ''}: ${qtyAssigned} bộ${isDebt ? ' (Nợ phụ liệu)' : ''}`);
+      saveState();
+      showToast('Đã ghi nhận giao thợ!', 'success');
+      openLotDetailModal(lotId);
+      renderCurrentTab();
+    }
+
+    function clearAccessoryDebt(lotId, asgId) {
+      const lot = state.lots.find(l => l.id === lotId);
+      if (!lot) return;
+      const asg = lot.assignments.find(a => a.id === asgId);
+      if (!asg) return;
+      asg.accessoryStatus = 'ok';
+      logAudit(`Đã giao bù đủ phụ liệu cho ${asg.tailorName} (${lot.code})`);
+      saveState();
+      showToast('Đã cập nhật đủ phụ liệu!', 'success');
+      openLotDetailModal(lotId);
+      renderCurrentTab();
+    }
+
+    function openReturnFromTailorModal(lotId, asgId) {
+      const lot = state.lots.find(l => l.id === lotId);
+      const asg = lot && lot.assignments.find(a => a.id === asgId);
+      if (!asg) return;
+      const done = (asg.returns || []).reduce((s, r) => s + (Number(r.qtyGood)||0) + (Number(r.qtyDefect)||0), 0);
+      const rem = Math.max(0, asg.qtyAssigned - done);
+
+      const html = `
+        <form onsubmit="submitReturnTailor(event,'${lotId}','${asgId}')" class="space-y-3">
+          <div class="p-2.5 rounded-xl bg-slate-50 text-xs text-slate-700">${escHtml(asg.tailorName)} đang giữ: <b>${fmtNum(rem)} bộ</b></div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-xs font-bold text-slate-600 block mb-1">Số bộ Đạt chuẩn</label>
+              <input id="retGood" type="number" min="0" required value="${rem}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-600 block mb-1">Số bộ Rớt (Hao hụt)</label>
+              <input id="retDef" type="number" min="0" required value="0" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-xs font-bold text-slate-600 block mb-1">Lý do rớt (nếu có)</label>
+              <select id="retReason" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm bg-white">
+                <option value="fabric_fault">Lỗi vải từ NCC</option>
+                <option value="sewing_fix">May lỗi trả sửa</option>
+                <option value="lost_or_ruined">Hư hẳn / Mất hàng</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-600 block mb-1">Ngày nhận</label>
+              <input id="retDate" type="date" required value="${todayISO()}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary w-full py-3 rounded-2xl font-bold text-sm">Lưu Phiếu Nhận Hàng</button>
+        </form>
+      `;
+      openModal(`Nhận hàng từ ${asg.tailorName}`, html);
+    }
+
+    function submitReturnTailor(e, lotId, asgId) {
+      e.preventDefault();
+      const lot = state.lots.find(l => l.id === lotId);
+      const asg = lot && lot.assignments.find(a => a.id === asgId);
+      if (!asg) return;
+      const qtyGood = Number(document.getElementById('retGood').value) || 0;
+      const qtyDefect = Number(document.getElementById('retDef').value) || 0;
+      const defectReason = document.getElementById('retReason').value;
+      const date = document.getElementById('retDate').value;
+
+      asg.returns.push({ id: uid('ret'), date, qtyGood, qtyDefect, defectReason, note: '' });
+      logAudit(`Nhận hàng ${lot.code} từ ${asg.tailorName}: Đạt ${qtyGood}, Rớt ${qtyDefect}`);
+      saveState();
+      showToast('Đã lưu phiếu nhận hàng!', 'success');
+      openLotDetailModal(lotId);
+      renderCurrentTab();
+    }
+
+    function openButtonCheckModal(lotId) {
+      const lot = state.lots.find(l => l.id === lotId);
+      if (!lot) return;
+      const st = computeLotStats(lot);
+      const html = `
+        <form onsubmit="submitButtonCheck(event,'${lotId}')" class="space-y-3">
+          <div class="p-2.5 rounded-xl bg-indigo-50 text-xs text-indigo-800">Chốt kiểm soát độc lập bên thứ 3 (Ba Duy). Tổng thợ đã trả: <b>${fmtNum(st.totalGood)} bộ</b>.</div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-xs font-bold text-slate-600 block mb-1">Số bộ Ba Duy đếm được</label>
+              <input id="btnQty" type="number" min="1" required value="${Math.max(0, st.totalGood - st.buttonChecked)}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-600 block mb-1">Ngày kiểm</label>
+              <input id="btnDate" type="date" required value="${todayISO()}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <div class="clearable-wrap">
+            <input id="btnNote" placeholder="Ghi chú làm nút..." class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+            <button type="button" class="clear-btn">✕</button>
+          </div>
+          <button type="submit" class="btn-primary w-full py-3 rounded-2xl font-bold text-sm">Xác nhận Kiểm Đếm Làm Nút</button>
+        </form>
+      `;
+      openModal(`Làm Nút (Bên thứ 3) — ${lot.code}`, html);
+    }
+
+    function submitButtonCheck(e, lotId) {
+      e.preventDefault();
+      const lot = state.lots.find(l => l.id === lotId);
+      if (!lot) return;
+      const qtyChecked = Number(document.getElementById('btnQty').value) || 0;
+      const date = document.getElementById('btnDate').value;
+      const note = document.getElementById('btnNote').value.trim();
+      lot.buttonChecks.push({ id: uid('btn'), date, checker: 'Ba Duy', qtyChecked, note });
+      logAudit(`Ba Duy xác nhận làm nút ${lot.code}: ${qtyChecked} bộ`);
+      saveState();
+      showToast('Đã lưu chốt kiểm đếm Ba Duy!', 'success');
+      openLotDetailModal(lotId);
+      renderCurrentTab();
+    }
+
+    function openExportParentsModal(lotId) {
+      const lot = state.lots.find(l => l.id === lotId);
+      if (!lot) return;
+      const st = computeLotStats(lot);
+      const html = `
+        <form onsubmit="submitExportParents(event,'${lotId}')" class="space-y-3">
+          <div class="p-2.5 rounded-xl bg-emerald-50 text-xs text-emerald-800">Tồn kho thành phẩm ở nhà hiện có: <b>${fmtNum(st.houseStock)} bộ</b>.</div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-xs font-bold text-slate-600 block mb-1">Số bộ xuất lên Ba Mẹ</label>
+              <input id="expQty" type="number" min="1" required value="${st.houseStock > 0 ? st.houseStock : 100}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-600 block mb-1">Đơn giá giao (đ/bộ)</label>
+              <input id="expPrice" type="number" min="0" required value="${st.prod.sellPrice || 0}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600 block mb-1">Ngày xuất</label>
+            <input id="expDate" type="date" required value="${todayISO()}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <button type="submit" class="btn-primary w-full py-3 rounded-2xl font-bold text-sm">Xác nhận Xuất Ba Mẹ</button>
+        </form>
+      `;
+      openModal(`Xuất Thành Phẩm — ${lot.code}`, html);
+    }
+
+    function submitExportParents(e, lotId) {
+      e.preventDefault();
+      const lot = state.lots.find(l => l.id === lotId);
+      if (!lot) return;
+      const qty = Number(document.getElementById('expQty').value) || 0;
+      const unitPrice = Number(document.getElementById('expPrice').value) || 0;
+      const date = document.getElementById('expDate').value;
+      lot.exportsToParents.push({ id: uid('exp'), date, qty, unitPrice, note: '' });
+      logAudit(`Xuất ${lot.code} lên Ba Mẹ: ${qty} bộ (${fmtMoney(qty*unitPrice)})`);
+      saveState();
+      showToast('Đã xuất hàng lên Ba Mẹ!', 'success');
+      openLotDetailModal(lotId);
+      renderCurrentTab();
+    }
+
+    function confirmDeleteLot(lotId) {
+      const lot = state.lots.find(l => l.id === lotId);
+      if (!lot) return;
+      openModal('Xác nhận xóa Lô', `
+        <p class="text-sm text-slate-700 mb-4">Bạn có chắc muốn xóa <b>${escHtml(lot.code)}</b>? Thao tác này sẽ được ghi vào Nhật ký kiểm toán.</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="openLotDetailModal('${lotId}')" class="py-2.5 rounded-xl bg-slate-100 font-bold text-sm text-slate-700">Hủy</button>
+          <button type="button" onclick="executeDeleteLot('${lotId}')" class="py-2.5 rounded-xl bg-rose-600 font-bold text-sm text-white">Xóa vĩnh viễn</button>
+        </div>
+      `);
+    }
+
+    function executeDeleteLot(lotId) {
+      const lot = state.lots.find(l => l.id === lotId);
+      state.lots = state.lots.filter(l => l.id !== lotId);
+      if (lot) logAudit(`Xóa hoàn toàn ${lot.code}`);
+      saveState();
+      closeModal();
+      showToast('Đã xóa lô hàng!', 'success');
+      renderCurrentTab();
+    }
+
+    // --- INVENTORY & PURCHASE MODALS ---
+    function toggleManualLowAlert(invId) {
+      const item = state.inventory.find(i => i.id === invId);
+      if (!item) return;
+      item.manualLowAlert = !item.manualLowAlert;
+      if (item.manualLowAlert) item.alertNote = `${getRoleObj().name} báo thiếu ngày ${fmtDate(todayISO())}`;
+      else item.alertNote = '';
+      logAudit(`${item.manualLowAlert ? 'Báo thiếu' : 'Bỏ báo thiếu'} kho: ${item.name}`);
+      saveState();
+      renderCurrentTab();
+      showToast(item.manualLowAlert ? `Đã bật báo thiếu ${item.name}` : 'Đã tắt báo thiếu');
+    }
+
+    function openNewInventoryModal(type) {
+      const html = `
+        <form onsubmit="submitNewInventory(event,'${type}')" class="space-y-3">
+          <div>
+            <label class="text-xs font-bold text-slate-600 block mb-1">Tên ${type==='fabric'?'mặt hàng vải':'phụ liệu'}</label>
+            <div class="clearable-wrap">
+              <input id="niName" required placeholder="${type==='fabric'?'VD: Vải Kate Lụa Đỏ':'VD: Dây thun 3 phân'}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+              <button type="button" class="clear-btn">✕</button>
+            </div>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600 block mb-1">Nhà cung cấp (NCC)</label>
+            <div class="clearable-wrap">
+              <input id="niSup" required placeholder="VD: NCC Tuấn / Sạp Linh TP" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+              <button type="button" class="clear-btn">✕</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="text-xs font-bold text-slate-600 block mb-1">Đơn vị</label>
+              <input id="niUnit" required value="${type==='fabric'?'cây':'kg'}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-600 block mb-1">Tồn hiện tại</label>
+              <input id="niStock" type="number" step="0.1" required value="0" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-600 block mb-1">Cảnh báo dưới</label>
+              <input id="niMin" type="number" step="0.1" required value="10" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600 block mb-1">Đơn giá nhập (đ)</label>
+            <input id="niPrice" type="number" required value="0" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <button type="submit" class="btn-primary w-full py-3 rounded-2xl font-bold text-sm">Lưu vào Kho</button>
+        </form>
+      `;
+      openModal(type==='fabric' ? 'Thêm Vải Mới' : 'Thêm Phụ Liệu Mới', html);
+    }
+
+    function submitNewInventory(e, type) {
+      e.preventDefault();
+      state.inventory.push({
+        id: uid(type === 'fabric' ? 'inv_fab' : 'inv_acc'),
+        type,
+        name: document.getElementById('niName').value.trim(),
+        supplier: document.getElementById('niSup').value.trim(),
+        unit: document.getElementById('niUnit').value.trim(),
+        stock: Number(document.getElementById('niStock').value) || 0,
+        minStock: Number(document.getElementById('niMin').value) || 0,
+        unitPrice: Number(document.getElementById('niPrice').value) || 0,
+        manualLowAlert: false
+      });
+      saveState();
+      closeModal();
+      showToast('Đã thêm mặt hàng vào kho!', 'success');
+      renderCurrentTab();
+    }
+
+    function openEditInventoryModal(invId) {
+      const item = state.inventory.find(i => i.id === invId);
+      if (!item) return;
+      const html = `
+        <form onsubmit="submitEditInventory(event,'${invId}')" class="space-y-3">
+          <div>
+            <label class="text-xs font-bold text-slate-600 block mb-1">Tên mặt hàng</label>
+            <div class="clearable-wrap">
+              <input id="eiName" required value="${escHtml(item.name)}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+              <button type="button" class="clear-btn">✕</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-xs font-bold text-slate-600 block mb-1">Tồn kho (${escHtml(item.unit)})</label>
+              <input id="eiStock" type="number" step="0.1" required value="${item.stock}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-600 block mb-1">Mức cảnh báo tối thiểu</label>
+              <input id="eiMin" type="number" step="0.1" required value="${item.minStock}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600 block mb-1">Đơn giá (đ/${escHtml(item.unit)})</label>
+            <input id="eiPrice" type="number" required value="${item.unitPrice}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <button type="submit" class="btn-primary w-full py-3 rounded-2xl font-bold text-sm">Cập nhật Kho</button>
+        </form>
+      `;
+      openModal('Chỉnh sửa mặt hàng kho', html);
+    }
+
+    function submitEditInventory(e, invId) {
+      e.preventDefault();
+      const item = state.inventory.find(i => i.id === invId);
+      if (!item) return;
+      const oldStock = item.stock;
+      item.name = document.getElementById('eiName').value.trim();
+      item.stock = Number(document.getElementById('eiStock').value) || 0;
+      item.minStock = Number(document.getElementById('eiMin').value) || 0;
+      item.unitPrice = Number(document.getElementById('eiPrice').value) || 0;
+      if (oldStock !== item.stock) logAudit(`Sửa tồn kho ${item.name}: ${oldStock} → ${item.stock} ${item.unit}`);
+      saveState();
+      closeModal();
+      showToast('Đã cập nhật kho!', 'success');
+      renderCurrentTab();
+    }
+
+    function openNewPOModal() {
+      const opts = (state.inventory || []).map(i => `<option value="${i.id}">${escHtml(i.name)} (${escHtml(i.unit)}) - ${escHtml(i.supplier)}</option>`).join('');
+      const html = `
+        <form onsubmit="submitNewPO(event)" class="space-y-3">
+          <div>
+            <label class="text-xs font-bold text-slate-600 block mb-1">Chọn Vải / Phụ liệu mua ở TP</label>
+            <select id="poItem" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm bg-white">${opts}</select>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-xs font-bold text-slate-600 block mb-1">Số lượng báo mua</label>
+              <input id="poQty" type="number" step="0.1" min="0.1" required placeholder="VD: 5" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-600 block mb-1">Tổng tiền (đ)</label>
+              <input id="poCost" type="number" min="0" required value="0" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <div class="clearable-wrap">
+            <input id="poBuyer" value="Duy" placeholder="Người mua..." class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+            <button type="button" class="clear-btn">✕</button>
+          </div>
+          <div class="clearable-wrap">
+            <input id="poNote" placeholder="Ghi chú chành xe / sạp..." class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+            <button type="button" class="clear-btn">✕</button>
+          </div>
+          <button type="submit" class="btn-primary w-full py-3 rounded-2xl font-bold text-sm">Tạo Phiếu Mua Hàng TP</button>
+        </form>
+      `;
+      openModal('Báo Mua Hàng Từ Thành Phố', html, 'Chị Phượng ở nhà sẽ kiểm đếm đối soát trước khi cộng kho');
+    }
+
+    function submitNewPO(e) {
+      e.preventDefault();
+      const itemId = document.getElementById('poItem').value;
+      const inv = state.inventory.find(i => i.id === itemId);
+      const qtyBought = Number(document.getElementById('poQty').value) || 0;
+      const totalCost = Number(document.getElementById('poCost').value) || 0;
+      const buyer = document.getElementById('poBuyer').value.trim() || 'Duy';
+      const note = document.getElementById('poNote').value.trim();
+
+      state.purchases.unshift({
+        id: uid('po'), date: todayISO(), buyer, itemId,
+        itemName: inv ? inv.name : 'Hàng TP', supplier: inv ? inv.supplier : '', unit: inv ? inv.unit : 'cái',
+        qtyBought, qtyReceived: null, totalCost, status: 'pending', note
+      });
+      logAudit(`${buyer} báo mua ${qtyBought} ${inv ? inv.unit : ''} ${inv ? inv.name : ''} từ TP`);
+      saveState();
+      closeModal();
+      showToast('Đã tạo phiếu chờ nhà kiểm đếm!', 'success');
+      invSubTab = 'purchases';
+      switchTab('inventory');
+    }
+
+    function openReceivePOModal(poId) {
+      const po = state.purchases.find(p => p.id === poId);
+      if (!po) return;
+      const html = `
+        <form onsubmit="submitReceivePO(event,'${poId}')" class="space-y-3">
+          <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+            <b>${escHtml(po.buyer)}</b> báo mua: <b>${fmtNum(po.qtyBought)} ${escHtml(po.unit)}</b> ${escHtml(po.itemName)}.<br/>
+            Hãy nhập đúng số lượng thực tế nhận được tại nhà:
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600 block mb-1">Số lượng thực nhận (${escHtml(po.unit)})</label>
+            <input id="recQty" type="number" step="0.1" min="0" required value="${po.qtyBought}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <div class="clearable-wrap">
+            <input id="recNote" placeholder="Ghi chú nếu thiếu/hư..." class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+            <button type="button" class="clear-btn">✕</button>
+          </div>
+          <button type="submit" class="btn-primary w-full py-3 rounded-2xl font-bold text-sm">Xác nhận & Cộng vào Kho</button>
+        </form>
+      `;
+      openModal('Kiểm Đếm Hàng TP Về Nhà', html);
+    }
+
+    function submitReceivePO(e, poId) {
+      e.preventDefault();
+      const po = state.purchases.find(p => p.id === poId);
+      if (!po) return;
+      const rec = Number(document.getElementById('recQty').value) || 0;
+      const note = document.getElementById('recNote').value.trim();
+      po.qtyReceived = rec;
+      po.receivedBy = getRoleObj().name;
+      po.receivedDate = todayISO();
+      po.status = rec === po.qtyBought ? 'received' : 'mismatch';
+      if (note) po.note = (po.note ? po.note + ' | ' : '') + note;
+
+      const inv = state.inventory.find(i => i.id === po.itemId);
+      if (inv) {
+        inv.stock = Math.round((Number(inv.stock) + rec) * 100) / 100;
+        if (inv.stock > inv.minStock) inv.manualLowAlert = false;
+      }
+      logAudit(`Kiểm nhận ${po.itemName}: báo ${po.qtyBought}, thực nhận ${rec} ${po.unit}`);
+      saveState();
+      closeModal();
+      showToast(po.status === 'mismatch' ? '⚠ Đã cộng kho & bật cảnh báo lệch số!' : 'Đã khớp số & cộng vào kho!', po.status === 'mismatch' ? 'error' : 'success');
+      renderCurrentTab();
+    }
+
+    // --- PAYROLL, ADVANCES, PARENTS PAYMENT, PRODUCTS (BOM), TAILORS ---
+    function openNewAdvanceModal() {
+      const tOpts = (state.tailors || []).map(t => `<option value="${t.id}">${escHtml(t.name)}</option>`).join('');
+      const html = `
+        <form onsubmit="submitNewAdvance(event)" class="space-y-3">
+          <div>
+            <label class="text-xs font-bold text-slate-600 block mb-1">Thợ May</label>
+            <select id="advTailor" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm bg-white">${tOpts}</select>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-xs font-bold text-slate-600 block mb-1">Loại phiếu</label>
+              <select id="advType" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm bg-white">
+                <option value="advance">Ứng tiền</option>
+                <option value="bonus">Thưởng thêm</option>
+                <option value="fine">Trừ phạt rớt/hư</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-600 block mb-1">Số tiền (đ)</label>
+              <input id="advAmt" type="number" min="1000" step="1000" required placeholder="500000" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <div class="clearable-wrap">
+            <input id="advNote" placeholder="Ghi chú..." class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+            <button type="button" class="clear-btn">✕</button>
+          </div>
+          <button type="submit" class="btn-primary w-full py-3 rounded-2xl font-bold text-sm">Lưu Phiếu</button>
+        </form>
+      `;
+      openModal('Ghi Ứng Tiền / Thưởng / Trừ', html);
+    }
+
+    function submitNewAdvance(e) {
+      e.preventDefault();
+      const tailorId = document.getElementById('advTailor').value;
+      const tailor = state.tailors.find(t => t.id === tailorId);
+      const type = document.getElementById('advType').value;
+      const amount = Number(document.getElementById('advAmt').value) || 0;
+      const note = document.getElementById('advNote').value.trim();
+      state.tailorAdvances.unshift({ id: uid('adv'), date: todayISO(), tailorId, tailorName: tailor ? tailor.name : '', type, amount, note });
+      logAudit(`Ghi ${type==='advance'?'ứng tiền':type==='bonus'?'thưởng':'trừ phạt'} ${tailor?tailor.name:''}: ${fmtMoney(amount)}`);
+      saveState();
+      closeModal();
+      showToast('Đã lưu vào bảng công thợ!', 'success');
+      renderCurrentTab();
+    }
+
+    function copyTailorZalo(tailorId) {
+      const t = state.tailors.find(x => x.id === tailorId);
+      if (!t) return;
+      let good = 0, def = 0, wage = 0, adv = 0, bonus = 0, fine = 0;
+      const lines = [];
+      state.lots.forEach(lot => {
+        const prod = getProduct(lot.productId);
+        (lot.assignments || []).filter(a => a.tailorId === tailorId).forEach(a => {
+          (a.returns || []).forEach(r => {
+            if (!payrollMonth || String(r.date || '').startsWith(payrollMonth)) {
+              const g = Number(r.qtyGood) || 0, d = Number(r.qtyDefect) || 0;
+              const w = g * (Number(prod.tailorPrice) || 0);
+              good += g; def += d; wage += w;
+              lines.push(`- ${lot.code} (${prod.name}): ${g} bộ x ${fmtNum(prod.tailorPrice)}đ = ${fmtMoney(w)} (rớt ${d})`);
+            }
+          });
+        });
+      });
+      (state.tailorAdvances || []).filter(x => x.tailorId === tailorId && (!payrollMonth || String(x.date||'').startsWith(payrollMonth))).forEach(x => {
+        if (x.type === 'bonus') bonus += Number(x.amount)||0;
+        else if (x.type === 'fine') fine += Number(x.amount)||0;
+        else adv += Number(x.amount)||0;
+      });
+      const net = wage + bonus - adv - fine;
+      const msg = `PHIẾU CÔNG MAY (${payrollMonth})\nThợ: ${t.name}\n${lines.join('\n') || '- Chưa có hàng trả trong kỳ'}\n----------------\nTổng đạt: ${fmtNum(good)} bộ | Rớt: ${fmtNum(def)} bộ\nTổng tiền công: ${fmtMoney(wage)}\nĐã ứng / Trừ: -${fmtMoney(adv + fine)}${bonus ? `\nThưởng: +${fmtMoney(bonus)}` : ''}\nTHỰC LÃNH: ${fmtMoney(net)}`;
+      copyText(msg, `Đã copy phiếu lương ${t.name} gửi Zalo!`);
+    }
+
+    function openNewParentPaymentModal() {
+      const html = `
+        <form onsubmit="submitParentPayment(event)" class="space-y-3">
+          <div>
+            <label class="text-xs font-bold text-slate-600 block mb-1">Số tiền Ba Mẹ chuyển về (đ)</label>
+            <input id="ppAmt" type="number" min="1000" step="1000" required placeholder="20000000" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600 block mb-1">Ngày nhận tiền</label>
+            <input id="ppDate" type="date" required value="${todayISO()}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <div class="clearable-wrap">
+            <input id="ppNote" placeholder="Ghi chú đợt chuyển..." class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+            <button type="button" class="clear-btn">✕</button>
+          </div>
+          <button type="submit" class="btn-primary w-full py-3 rounded-2xl font-bold text-sm">Lưu Tiền Hàng Về</button>
+        </form>
+      `;
+      openModal('Ghi Nhận Tiền Ba Mẹ Chuyển Về', html);
+    }
+
+    function submitParentPayment(e) {
+      e.preventDefault();
+      const amount = Number(document.getElementById('ppAmt').value) || 0;
+      const date = document.getElementById('ppDate').value;
+      const note = document.getElementById('ppNote').value.trim();
+      state.parentPayments.unshift({ id: uid('pay'), date, amount, note });
+      logAudit(`Ba Mẹ chuyển tiền hàng: ${fmtMoney(amount)}`);
+      saveState();
+      closeModal();
+      showToast('Đã ghi nhận tiền về!', 'success');
+      payrollSubTab = 'parents';
+      switchTab('payroll');
+    }
+
+    function deleteParentPayment(id) {
+      state.parentPayments = state.parentPayments.filter(p => p.id !== id);
+      saveState();
+      renderCurrentTab();
+      showToast('Đã xóa dòng thanh toán');
+    }
+
+    function openProductsModal() {
+      const list = (state.products || []).map(p => `
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 mb-2 text-xs">
+          <div class="flex items-center justify-between font-bold text-slate-900">
+            <span>${escHtml(p.code)} — ${escHtml(p.name)}</span>
+            <span class="px-2 py-0.5 rounded-full ${p.needsButton?'bg-indigo-100 text-indigo-700':'bg-slate-200 text-slate-600'}">${p.needsButton?'Có làm nút':'Không nút'}</span>
+          </div>
+          <div class="text-slate-600 mt-1 tabular-nums">Công may: <b>${fmtMoney(p.tailorPrice)}</b> • Giao Ba Mẹ: <b>${fmtMoney(p.sellPrice)}</b> • Vải/bộ: ${fmtMoney(p.fabricPricePerUnit)}</div>
+        </div>
+      `).join('');
+      const html = `
+        <div class="mb-4">${list}</div>
+        <form onsubmit="submitNewProduct(event)" class="p-3.5 rounded-2xl bg-blue-50/60 border border-blue-100 space-y-2.5">
+          <div class="text-xs font-extrabold text-blue-900">+ Thêm Mã Hàng (BOM) Mới</div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="clearable-wrap"><input id="npCode" required placeholder="Mã (VD: PJ-TIM)" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm" /><button type="button" class="clear-btn">✕</button></div>
+            <div class="clearable-wrap"><input id="npName" required placeholder="Tên mẫu đồ" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm" /><button type="button" class="clear-btn">✕</button></div>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <input id="npTailor" type="number" required placeholder="Công may" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-sm" />
+            <input id="npSell" type="number" required placeholder="Giá giao" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-sm" />
+            <input id="npFabCost" type="number" required placeholder="Tiền vải/bộ" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-sm" />
+          </div>
+          <button type="button" id="npBtnToggle" onclick="this.classList.toggle('checked')" class="tap-toggle checked w-full justify-center">✓ Mẫu này có làm nút (Qua Ba Duy kiểm)</button>
+          <button type="submit" class="btn-primary w-full py-2.5 rounded-xl font-bold text-xs">Lưu Mã Hàng</button>
+        </form>
+      `;
+      openModal('Định Mức Mã Hàng (BOM)', html);
+    }
+
+    function submitNewProduct(e) {
+      e.preventDefault();
+      state.products.push({
+        id: uid('prod'),
+        code: document.getElementById('npCode').value.trim().toUpperCase(),
+        name: document.getElementById('npName').value.trim(),
+        needsButton: document.getElementById('npBtnToggle').classList.contains('checked'),
+        tailorPrice: Number(document.getElementById('npTailor').value) || 0,
+        sellPrice: Number(document.getElementById('npSell').value) || 0,
+        buttonPrice: 2500, packPrice: 2000, defectPctOverride: null, fabricPerUnit: 1.8,
+        fabricPricePerUnit: Number(document.getElementById('npFabCost').value) || 0,
+        accessories: []
+      });
+      saveState();
+      showToast('Đã thêm Mã hàng BOM mới!', 'success');
+      openProductsModal();
+    }
+
+    function openManageTailorsModal() {
+      const list = (state.tailors || []).map(t => `
+        <div class="p-2.5 rounded-xl bg-slate-50 flex items-center justify-between mb-1.5 text-sm">
+          <div><b>${escHtml(t.name)}</b> <span class="text-xs text-slate-500">${escHtml(t.phone||'')}</span></div>
+        </div>
+      `).join('');
+      const html = `
+        <div class="mb-3">${list}</div>
+        <form onsubmit="submitNewTailor(event)" class="space-y-2.5">
+          <div class="clearable-wrap"><input id="ntName" required placeholder="Tên thợ may mới..." class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" /><button type="button" class="clear-btn">✕</button></div>
+          <div class="clearable-wrap"><input id="ntPhone" placeholder="Số điện thoại (tùy chọn)" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" /><button type="button" class="clear-btn">✕</button></div>
+          <button type="submit" class="btn-primary w-full py-2.5 rounded-xl font-bold text-sm">+ Thêm Thợ May</button>
+        </form>
+      `;
+      openModal('Danh sách Thợ May', html);
+    }
+
+    function submitNewTailor(e) {
+      e.preventDefault();
+      state.tailors.push({ id: uid('t'), name: document.getElementById('ntName').value.trim(), phone: document.getElementById('ntPhone').value.trim(), note: '' });
+      saveState();
+      showToast('Đã thêm thợ may!', 'success');
+      openManageTailorsModal();
+      renderCurrentTab();
+    }
+
+    // =========================================================================
+    // 9. SETTINGS, ROLE SWITCHER, THEME, AUDIT LOG & JSON BACKUP/RESTORE
+    // =========================================================================
+    function openRoleModal() {
+      const html = `<div class="space-y-2">${ROLES.map(r => `
+        <button type="button" onclick="selectRole('${r.id}')" class="w-full p-3.5 rounded-2xl border text-left transition-colors ${currentRole===r.id ? 'bg-blue-50 border-blue-400' : 'bg-slate-50 border-slate-200'}">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-sm text-slate-900">${escHtml(r.name)}</span>
+            ${currentRole===r.id ? '<span class="text-xs font-bold text-blue-600">Đang chọn ✓</span>' : ''}
+          </div>
+          <div class="text-xs text-slate-500 mt-0.5">${escHtml(r.desc)}</div>
+        </button>
+      `).join('')}</div>`;
+      openModal('Chọn Vai Trò Sử Dụng', html, 'Mỗi khâu nhập đúng phần việc để khóa chéo chống thất thoát');
+    }
+
+    function selectRole(roleId) {
+      currentRole = roleId;
+      safeSet(STORAGE_KEY_ROLE, roleId);
+      document.getElementById('rolePillBtn').textContent = getRoleObj().name;
+      closeModal();
+      renderCurrentTab();
+      showToast(`Đã chuyển sang vai trò: ${getRoleObj().name}`);
+    }
+
+    function openThemeModal() {
+      const html = `<div class="space-y-2.5">${THEMES.map(t => `
+        <button type="button" onclick="selectTheme('${t.id}')" class="w-full p-3.5 rounded-2xl border flex items-center justify-between ${currentTheme===t.id ? 'border-slate-900 bg-slate-50' : 'border-slate-200 bg-white'}">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full shadow-sm border-2 border-white" style="background:${t.color}"></span>
+            <span class="font-bold text-sm text-slate-900">${escHtml(t.name)}</span>
+          </div>
+          ${currentTheme===t.id ? '<span class="text-xs font-extrabold text-slate-900">Đang dùng ✓</span>' : ''}
+        </button>
+      `).join('')}</div>`;
+      openModal('Chọn 5 Màu Đá Quý (Light Mode)', html);
+    }
+
+    function selectTheme(id) {
+      currentTheme = id;
+      document.body.setAttribute('data-theme', id);
+      safeSet(STORAGE_KEY_THEME, id);
+      closeModal();
+      showToast('Đã đổi màu giao diện!');
+    }
+
+    function openAuditLogModal() {
+      const html = `<div class="space-y-2">${(state.auditLogs || []).map(l => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+          <div class="flex justify-between font-bold text-slate-800">
+            <span>${escHtml(l.role)}</span>
+            <span class="text-slate-400 font-normal">${new Date(l.time).toLocaleString('vi-VN')}</span>
+          </div>
+          <div class="text-slate-600 mt-1">${escHtml(l.action)}</div>
+        </div>
+      `).join('') || '<div class="text-xs text-slate-400 text-center py-6">Chưa có lịch sử.</div>'}</div>`;
+      openModal('Nhật Ký Lịch Sử (Audit Log)', html, 'Tự động ghi vết mọi thao tác tạo/sửa/xóa');
+    }
+
+    function openSettingsModal(section = 'thresholds') {
+      const cfg = state.settings;
+      const html = `
+        <div class="space-y-5">
+          <!-- Version & 1-Tap Cache Refresh -->
+          <div class="p-3.5 rounded-2xl bg-slate-900 text-white flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-sky-300">Phiên bản hiện tại: ${APP_VERSION}</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">Bấm làm mới nếu vừa cập nhật file lên GitHub</div>
+            </div>
+            <button type="button" onclick="forceCacheRefresh()" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold shrink-0">🔄 Cập nhật ${APP_VERSION}</button>
+          </div>
+
+          <!-- 1. Dynamic Thresholds -->
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="text-xs font-extrabold uppercase text-slate-700">1. Mốc Cảnh Báo Linh Động (Không khóa cứng)</div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div><label class="text-[11px] font-bold text-slate-500">Thợ giữ hàng quá (ngày)</label><input id="cfgDaysTailor" type="number" min="1" value="${cfg.maxDaysTailor}" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-sm mt-0.5" /></div>
+              <div><label class="text-[11px] font-bold text-slate-500">Cắt chưa giao quá (ngày)</label><input id="cfgDaysUncut" type="number" min="1" value="${cfg.maxDaysUncutAssign}" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-sm mt-0.5" /></div>
+              <div><label class="text-[11px] font-bold text-slate-500">Nợ phụ liệu quá (ngày)</label><input id="cfgDaysAcc" type="number" min="1" value="${cfg.maxDaysAccessoryDebt}" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-sm mt-0.5" /></div>
+              <div><label class="text-[11px] font-bold text-slate-500">Tỉ lệ rớt cho phép (%)</label><input id="cfgDefPct" type="number" step="0.5" min="0" value="${cfg.defaultDefectPct}" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-sm mt-0.5" /></div>
+              <div><label class="text-[11px] font-bold text-slate-500">Cảnh báo rớt gấp TB lô (lần)</label><input id="cfgRatio" type="number" step="0.1" min="1.1" value="${cfg.anomalyRatio}" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-sm mt-0.5" /></div>
+              <div><label class="text-[11px] font-bold text-slate-500">Số bộ rớt tối thiểu báo</label><input id="cfgMinDiff" type="number" min="1" value="${cfg.anomalyMinDiff}" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-sm mt-0.5" /></div>
+            </div>
+            <button type="button" onclick="saveThresholds()" class="btn-primary w-full py-2.5 rounded-xl font-bold text-xs">Lưu Mốc Cảnh Báo</button>
+          </div>
+
+          <!-- 2. Firebase Separate Project Sync -->
+          <div class="p-3.5 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-2.5">
+            <div class="text-xs font-extrabold uppercase text-blue-900">2. Đồng Bộ Firebase Riêng (xuongmay)</div>
+            <div class="text-[11px] text-blue-800">Dán <b>Database URL</b> (hoặc dán nguyên đoạn <code>firebaseConfig</code> vừa tạo ở Firebase, app tự lọc lấy link).</div>
+            <div class="clearable-wrap">
+              <input id="cfgFbUrl" value="${escHtml(firebaseUrl)}" placeholder="https://xuongmay-xxxx-default-rtdb.asia-southeast1.firebasedatabase.app" class="w-full bg-white border border-blue-200 rounded-xl px-3 py-2 text-sm" />
+              <button type="button" class="clear-btn">✕</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="saveFirebaseConfig(true)" class="btn-primary py-2.5 rounded-xl font-bold text-xs">Lưu & Kết nối ngay</button>
+              <button type="button" onclick="pushToFirebase().then(ok=>showToast(ok?'Đã đẩy dữ liệu lên Firebase!':'Lỗi đẩy Firebase',ok?'success':'error'))" class="py-2.5 rounded-xl bg-white border border-blue-200 text-blue-800 font-bold text-xs">Đẩy dữ liệu lên</button>
+            </div>
+          </div>
+
+          <!-- 3. Gemini AI 3-Key Architecture -->
+          <div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-2.5">
+            <div class="text-xs font-extrabold uppercase text-indigo-900">3. Gemini AI — 3 API Key Tự Xoay Vòng</div>
+            <div class="clearable-wrap"><input id="aiKey0" type="text" value="${escHtml(aiKeys[0]||'')}" placeholder="API Key 1 (Ưu tiên — AIzaSy... hoặc AQ...)" class="w-full bg-white border border-indigo-200 rounded-xl px-3 py-2 text-sm" /><button type="button" class="clear-btn">✕</button></div>
+            <div class="clearable-wrap"><input id="aiKey1" type="text" value="${escHtml(aiKeys[1]||'')}" placeholder="API Key 2 (Dự phòng)" class="w-full bg-white border border-indigo-200 rounded-xl px-3 py-2 text-sm" /><button type="button" class="clear-btn">✕</button></div>
+            <div class="clearable-wrap"><input id="aiKey2" type="text" value="${escHtml(aiKeys[2]||'')}" placeholder="API Key 3 (Dự phòng)" class="w-full bg-white border border-indigo-200 rounded-xl px-3 py-2 text-sm" /><button type="button" class="clear-btn">✕</button></div>
+            <div id="aiTestResult" class="text-[11px] text-indigo-800 hidden"></div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="saveAiKeys()" class="btn-primary py-2.5 rounded-xl font-bold text-xs">Lưu 3 API Key</button>
+              <button type="button" onclick="testAllAiKeys()" class="py-2.5 rounded-xl bg-white border border-indigo-200 text-indigo-800 font-bold text-xs">Kiểm tra & Dò Model</button>
+            </div>
+          </div>
+
+          <!-- 4. JSON Backup & Restore -->
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="text-xs font-extrabold uppercase text-slate-700">4. Sao Lưu & Khôi Phục JSON (An toàn dữ liệu)</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="exportJsonBackup()" class="py-2.5 rounded-xl bg-white border border-slate-300 font-bold text-xs text-slate-800">Xuất / Chia sẻ JSON</button>
+              <button type="button" onclick="copyText(JSON.stringify(state,null,2),'Đã copy toàn bộ dữ liệu JSON!')" class="py-2.5 rounded-xl bg-white border border-slate-300 font-bold text-xs text-slate-800">Copy JSON</button>
+              <button type="button" onclick="document.getElementById('jsonImportFile').click()" class="py-2.5 rounded-xl bg-white border border-slate-300 font-bold text-xs text-slate-800">Nhập từ file JSON</button>
+              <button type="button" onclick="openPasteJsonModal()" class="py-2.5 rounded-xl bg-white border border-slate-300 font-bold text-xs text-slate-800">Dán mã JSON</button>
+            </div>
+            <button type="button" onclick="confirmClearSample()" class="w-full py-2 rounded-xl bg-rose-50 text-rose-700 font-bold text-xs border border-rose-200">Xóa sạch dữ liệu mẫu (Làm sổ mới)</button>
+          </div>
+        </div>
+      `;
+      openModal('Cài Đặt, Firebase & AI', html);
+    }
+
+    function saveThresholds() {
+      state.settings.maxDaysTailor = Math.max(1, Number(document.getElementById('cfgDaysTailor').value) || 10);
+      state.settings.maxDaysUncutAssign = Math.max(1, Number(document.getElementById('cfgDaysUncut').value) || 10);
+      state.settings.maxDaysAccessoryDebt = Math.max(1, Number(document.getElementById('cfgDaysAcc').value) || 10);
+      state.settings.defaultDefectPct = Math.max(0, Number(document.getElementById('cfgDefPct').value) || 3);
+      state.settings.anomalyRatio = Math.max(1.1, Number(document.getElementById('cfgRatio').value) || 2.0);
+      state.settings.anomalyMinDiff = Math.max(1, Number(document.getElementById('cfgMinDiff').value) || 3);
+      logAudit(`Cập nhật mốc cảnh báo: quá hạn ${state.settings.maxDaysTailor} ngày, rớt ${state.settings.defaultDefectPct}%`);
+      saveState();
+      renderCurrentTab();
+      showToast('Đã lưu mốc cảnh báo linh động!', 'success');
+    }
+
+    function saveFirebaseConfig(doPull) {
+      const raw = document.getElementById('cfgFbUrl').value;
+      const norm = normalizeFirebaseUrl(raw);
+      if (raw.trim() && !norm) {
+        showToast('Không tìm thấy link Firebase hợp lệ (.firebasedatabase.app)', 'error');
+        return;
+      }
+      firebaseUrl = norm;
+      document.getElementById('cfgFbUrl').value = norm;
+      safeSet(STORAGE_KEY_FB, firebaseUrl);
+      if (!firebaseUrl) {
+        updateSyncUI('offline', 'Lưu máy • Đã ngắt Firebase');
+        showToast('Đã ngắt kết nối Firebase');
+        return;
+      }
+      if (doPull) pullFromFirebase(false);
+    }
+
+    function saveAiKeys() {
+      aiKeys = [
+        document.getElementById('aiKey0').value.trim(),
+        document.getElementById('aiKey1').value.trim(),
+        document.getElementById('aiKey2').value.trim()
+      ];
+      safeSet(STORAGE_KEY_AI_KEYS, aiKeys);
+      aiModelCache = {};
+      safeSet(STORAGE_KEY_AI_MODELS, aiModelCache);
+      showToast('Đã lưu bộ 3 Gemini API Key!', 'success');
+      if (currentTab === 'ai') renderCurrentTab();
+    }
+
+    function confirmClearSample() {
+      openModal('Xóa dữ liệu mẫu?', `
+        <p class="text-sm text-slate-700 mb-4">Thao tác này sẽ xóa các lô mẫu, phiếu mẫu để bạn bắt đầu nhập dữ liệu thật của xưởng (vẫn giữ nguyên Cài đặt, Firebase và API Key).</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="closeModal()" class="py-2.5 rounded-xl bg-slate-100 font-bold text-sm text-slate-700">Hủy</button>
+          <button type="button" onclick="executeClearSample()" class="py-2.5 rounded-xl bg-rose-600 font-bold text-sm text-white">Làm sạch ngay</button>
+        </div>
+      `);
+    }
+
+    function executeClearSample() {
+      state.isSample = false;
+      state.lots = [];
+      state.purchases = [];
+      state.tailorAdvances = [];
+      state.parentPayments = [];
+      state.auditLogs = [{ id: uid('log'), time: Date.now(), role: getRoleObj().name, action: 'Khởi tạo sổ xưởng mới' }];
+      saveState();
+      closeModal();
+      renderCurrentTab();
+      showToast('Đã làm sạch sổ xưởng!', 'success');
+    }
+
+    // JSON Backup & Restore (UTF-8 BOM + navigator.share)
+    async function exportJsonBackup() {
+      const jsonStr = '\uFEFF' + JSON.stringify(state, null, 2);
+      const fileName = `XuongMayPro_Backup_${todayISO()}.json`;
+      const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+      const file = new File([blob], fileName, { type: 'application/json' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: 'Sao lưu Xưởng May Pro' });
+          showToast('Đã mở bảng chia sẻ file sao lưu!', 'success');
+          return;
+        } catch (e) {}
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = fileName;
+      document.body.appendChild(a); a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Đã tải xuống file sao lưu JSON!', 'success');
+    }
+
+    function handleJsonFileImport(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        applyJsonRestore(reader.result);
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function openPasteJsonModal() {
+      openModal('Khôi Phục Từ Mã JSON', `
+        <div class="clearable-wrap textarea-wrap mb-3">
+          <textarea id="pasteJsonArea" rows="6" placeholder="Dán toàn bộ nội dung file JSON sao lưu vào đây..." class="w-full border border-slate-200 rounded-xl p-3 text-xs font-mono"></textarea>
+          <button type="button" class="clear-btn">✕</button>
+        </div>
+        <button type="button" onclick="applyJsonRestore(document.getElementById('pasteJsonArea').value)" class="btn-primary w-full py-3 rounded-2xl font-bold text-sm">Khôi phục dữ liệu</button>
+      `);
+    }
+
+    function applyJsonRestore(rawText) {
+      try {
+        const cleaned = String(rawText || '').replace(/^\uFEFF/, '').trim();
+        const parsed = JSON.parse(cleaned);
+        if (!parsed || !Array.isArray(parsed.lots)) throw new Error('Sai định dạng');
+        state = parsed;
+        saveState();
+        closeModal();
+        renderCurrentTab();
+        showToast('Khôi phục dữ liệu thành công!', 'success');
+      } catch (err) {
+        showToast('File hoặc mã JSON không hợp lệ!', 'error');
+      }
+    }
+
+    async function forceCacheRefresh() {
+      showToast(`Đang làm mới phiên bản ${APP_VERSION}...`);
+      try {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(r => r.unregister()));
+        }
+      } catch (e) {}
+      const url = new URL(window.location.href);
+      url.searchParams.set('v', Date.now());
+      window.location.replace(url.toString());
+    }
+
+    function checkVersionUpdate() {
+      const lastVer = safeGet(STORAGE_KEY_VERSION, null);
+      if (lastVer !== APP_VERSION) {
+        safeSet(STORAGE_KEY_VERSION, APP_VERSION);
+        const banner = document.getElementById('updateBanner');
+        document.getElementById('updateBannerTitle').textContent = `Đã cập nhật Xưởng May Pro ${APP_VERSION}`;
+        document.getElementById('updateBannerDesc').textContent = APP_CHANGELOG;
+        banner.classList.remove('hidden');
+      }
+    }
+    function dismissUpdateBanner() {
+      document.getElementById('updateBanner').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 10. OFFICE PRO GEMINI AI ENGINE (3 KEYS + AUTO-DISCOVERY + FALLBACK)
+    // =========================================================================
+    async function discoverModelsForKey(apiKey) {
+      if (aiModelCache[apiKey] && aiModelCache[apiKey].length) return aiModelCache[apiKey];
+      const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
+        headers: { 'x-goog-api-key': apiKey }
+      });
+      if (!res.ok) throw new Error('Key lỗi (' + res.status + ')');
+      const data = await res.json();
+      const valid = (data.models || [])
+        .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+        .map(m => m.name.replace(/^models\//, ''))
+        .filter(n => n.includes('gemini') && !n.includes('embedding') && !n.includes('aqa') && !n.includes('tts'));
+
+      const score = (n) => {
+        let s = 0;
+        if (n.includes('gemini-3')) s += 300;
+        else if (n.includes('gemini-2.5')) s += 250;
+        else if (n.includes('gemini-2.0')) s += 200;
+        else if (n.includes('gemini-1.5')) s += 150;
+        if (n.includes('flash')) s += 40;
+        if (n.includes('pro')) s += 30;
+        if (n.includes('lite')) s -= 15;
+        if (n.includes('exp') || n.includes('preview')) s -= 5;
+        return s;
+      };
+      valid.sort((a, b) => score(b) - score(a));
+      const top = valid.slice(0, 4);
+      aiModelCache[apiKey] = top.length ? top : ['gemini-2.5-flash', 'gemini-2.0-flash'];
+      safeSet(STORAGE_KEY_AI_MODELS, aiModelCache);
+      return aiModelCache[apiKey];
+    }
+
+    async function testAllAiKeys() {
+      saveAiKeys();
+      const resBox = document.getElementById('aiTestResult');
+      resBox.classList.remove('hidden');
+      resBox.innerHTML = 'Đang kiểm tra 3 Key & tự dò model mới nhất...';
+      const lines = [];
+      for (let i = 0; i < 3; i++) {
+        const k = aiKeys[i];
+        if (!k) { lines.push(`Key ${i+1}: Trống`); continue; }
+        try {
+          const models = await discoverModelsForKey(k);
+          lines.push(`✓ Key ${i+1}: Sẵn sàng (${models[0]})`);
+        } catch (err) {
+          lines.push(`✕ Key ${i+1}: Lỗi (${err.message})`);
+        }
+      }
+      resBox.innerHTML = lines.join('<br/>');
+    }
+
+    async function callGeminiAI(promptText, imageBase64 = null, expectJson = false) {
+      const validKeys = (aiKeys || []).filter(k => k && k.trim());
+      if (validKeys.length === 0) {
+        openSettingsModal('ai');
+        throw new Error('Vui lòng nhập ít nhất 1 Gemini API Key trong Cài đặt.');
+      }
+      let lastErr = null;
+      for (const key of validKeys) {
+        let models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+        try { models = await discoverModelsForKey(key); } catch (e) { lastErr = e; continue; }
+
+        for (const model of models) {
+          try {
+            const parts = [{ text: promptText }];
+            if (imageBase64) {
+              const m = imageBase64.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.*)$/);
+              if (m) parts.push({ inline_data: { mime_type: m[1], data: m[2] } });
+            }
+            const body = { contents: [{ parts }] };
+            if (expectJson) body.generationConfig = { responseMimeType: 'application/json' };
+            if (model.includes('2.5') || model.includes('3')) {
+              body.generationConfig = body.generationConfig || {};
+              body.generationConfig.thinkingConfig = { thinkingBudget: 0 };
+            }
+
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 28000);
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+              body: JSON.stringify(body),
+              signal: ctrl.signal
+            });
+            clearTimeout(timer);
+            if (!res.ok) {
+              const errJson = await res.json().catch(() => ({}));
+              throw new Error(errJson.error?.message || ('HTTP ' + res.status));
+            }
+            const data = await res.json();
+            const out = data.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
+            if (!out) throw new Error('AI trả về rỗng');
+            return out;
+          } catch (err) {
+            lastErr = err;
+          }
+        }
+      }
+      throw lastErr || new Error('Tất cả API Key đều không phản hồi.');
+    }
+
+    function buildWorkshopContextSummary() {
+      const summary = {
+        ngayHienTai: todayISO(),
+        caiDatCanhBao: state.settings,
+        tonKho: state.inventory.map(i => ({ ten: i.name, loai: i.type, ncc: i.supplier, ton: i.stock, toiThieu: i.minStock, donVi: i.unit, baoThieuThuCong: i.manualLowAlert })),
+        phieuMuaTP: state.purchases.map(p => ({ ngay: p.date, nguoiMua: p.buyer, hang: p.itemName, baoMua: p.qtyBought, thucNhan: p.qtyReceived, trangThai: p.status })),
+        cacLoHang: state.lots.map(l => {
+          const st = computeLotStats(l);
+          return {
+            maLo: l.code, mau: st.prod.name, ngayCat: l.cutDate, vai: l.fabricName, nccVai: l.fabricSupplier,
+            catRa: l.cutQty, giaoTho: st.totalAssigned, nhanDat: st.totalGood, rot: st.totalDefect, tiLeRot: Number(st.defectPct.toFixed(2)),
+            lamNutBaDuy: l.needsButton ? st.buttonChecked : 'Khong', xuatBaMe: st.exportedToParents, tonNha: st.houseStock,
+            giaVonBo: Math.round(st.unitCogs), loiUocTinh: Math.round(st.estProfit),
+            chiTietTho: (l.assignments || []).map(a => ({
+              tho: a.tailorName, ngayGiao: a.assignDate, giao: a.qtyAssigned, noPhuLieu: a.accessoryStatus==='debt' ? a.accessoryDebtNote : 'Du',
+              tra: a.returns
+            }))
+          };
+        })
+      };
+      return JSON.stringify(summary);
+    }
+
+    // Voice Input (iOS Safari Safe)
+    function toggleVoiceInput() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showToast('Trình duyệt không hỗ trợ Mic trực tiếp, hãy dùng Mic trên bàn phím iPhone!', 'error');
+        return;
+      }
+      if (isRecording && speechRec) {
+        isRecording = false;
+        try { speechRec.abort(); } catch (e) {}
+        renderCurrentTab();
+        return;
+      }
+      try { if (speechRec) speechRec.abort(); } catch (e) {}
+      speechRec = new SR();
+      speechRec.lang = 'vi-VN';
+      speechRec.interimResults = false;
+      speechRec.continuous = false;
+      isRecording = true;
+      renderCurrentTab();
+      showToast('Đang nghe... Hãy đọc nội dung phiếu!');
+
+      speechRec.onresult = (ev) => {
+        const txt = ev.results?.[0]?.[0]?.transcript || '';
+        const box = document.getElementById('aiQuickInput');
+        if (box && txt) {
+          box.value = (box.value ? box.value + ' ' : '') + txt;
+          box.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      };
+      speechRec.onerror = () => { isRecording = false; renderCurrentTab(); };
+      speechRec.onend = () => { isRecording = false; renderCurrentTab(); };
+      speechRec.start();
+    }
+
+    // Image Compression (960px max)
+    function handleAiImagePicked(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 960;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            const ratio = Math.min(maxDim / w, maxDim / h);
+            w = Math.round(w * ratio); h = Math.round(h * ratio);
+          }
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          aiPendingImageBase64 = c.toDataURL('image/jpeg', 0.82);
+          renderCurrentTab();
+          showToast('Đã nén ảnh sổ tay sẵn sàng cho AI đọc!', 'success');
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+
+    // AI Feature 1: Quick Extract + Human-in-the-loop Review Modal
+    let pendingAiActions = [];
+    async function runAiQuickExtract() {
+      const text = (document.getElementById('aiQuickInput')?.value || '').trim();
+      if (!text && !aiPendingImageBase64) {
+        showToast('Hãy nhập/đọc tin nhắn Zalo hoặc chọn ảnh sổ tay trước!', 'error');
+        return;
+      }
+      showToast('AI đang bóc tách phiếu...');
+      const prompt = `Bạn là trợ lý nhập liệu xưởng may. Hãy đọc tin nhắn/ảnh sổ tay và bóc tách thành mảng JSON "actions".
+Danh sách sản phẩm hiện có: ${JSON.stringify(state.products.map(p=>({id:p.id,name:p.name,code:p.code})))}.
+Danh sách thợ hiện có: ${JSON.stringify(state.tailors.map(t=>({id:t.id,name:t.name})))}.
+Danh sách kho hiện có: ${JSON.stringify(state.inventory.map(i=>({id:i.id,name:i.name,type:i.type,unit:i.unit})))}.
+Trả về JSON đúng dạng:
+{"actions":[
+  {"type":"new_lot","code":"LÔ #...","productId":"...","productName":"...","fabricName":"...","fabricSupplier":"...","fabricRolls":10,"cutQty":500},
+  {"type":"assign_tailor","lotCode":"...","tailorName":"...","qtyAssigned":200,"accessoryDebtNote":""},
+  {"type":"new_po","buyer":"Duy","itemName":"...","unit":"kg","qtyBought":5,"qtyReceived":null,"totalCost":0}
+]}
+Chỉ đưa những phiếu thật sự có trong nội dung. Không bịa thêm. Nội dung: "${text}"`;
+
+      try {
+        const raw = await callGeminiAI(prompt, aiPendingImageBase64, true);
+        const parsed = JSON.parse(raw.replace(/```json|```/g, '').trim());
+        pendingAiActions = Array.isArray(parsed.actions) ? parsed.actions : [];
+        if (!pendingAiActions.length) {
+          showToast('AI không tìm thấy phiếu rõ ràng để tách.', 'error');
+          return;
+        }
+        openAiReviewModal();
+      } catch (err) {
+        showToast('Lỗi AI: ' + err.message, 'error');
+      }
+    }
+
+    function openAiReviewModal() {
+      const html = `
+        <div class="space-y-2.5 mb-4">
+          ${pendingAiActions.map((act, idx) => `
+            <div class="p-3 rounded-2xl bg-indigo-50/70 border border-indigo-200 flex items-start justify-between gap-2">
+              <div class="text-xs text-slate-800">
+                <div class="font-extrabold text-indigo-900 mb-0.5">${idx+1}. ${act.type==='new_lot'?'Phiếu Cắt Lô Mới':act.type==='assign_tailor'?'Phiếu Giao Thợ May':'Phiếu Mua Hàng TP'}</div>
+                ${act.type==='new_lot' ? `Mã: <b>${escHtml(act.code||'LÔ MỚI')}</b> • ${escHtml(act.productName||'')} • <b>${fmtNum(act.cutQty)} bộ</b> (${act.fabricRolls||0} cây ${escHtml(act.fabricName||'')})` : ''}
+                ${act.type==='assign_tailor' ? `Thợ: <b>${escHtml(act.tailorName||'')}</b> • <b>${fmtNum(act.qtyAssigned)} bộ</b> ${act.accessoryDebtNote ? `• <span class="text-purple-700 font-bold">Nợ: ${escHtml(act.accessoryDebtNote)}</span>` : ''}` : ''}
+                ${act.type==='new_po' ? `${escHtml(act.buyer||'Duy')} mua <b>${fmtNum(act.qtyBought)} ${escHtml(act.unit||'')}</b> ${escHtml(act.itemName||'')} ${act.qtyReceived!=null ? `(Thực nhận: ${act.qtyReceived})` : '(Chờ kiểm nhận)'}` : ''}
+              </div>
+              <button type="button" onclick="pendingAiActions.splice(${idx},1);openAiReviewModal()" class="text-rose-500 font-bold text-xs px-2 py-1">Bỏ</button>
+            </div>
+          `).join('')}
+        </div>
+        <button type="button" onclick="commitAiActions()" class="btn-primary w-full py-3 rounded-2xl font-bold text-sm">Xác nhận & Lưu ${pendingAiActions.length} phiếu</button>
+      `;
+      openModal('AI Bóc Tách — Xem Nhanh Trước Khi Lưu', html);
+    }
+
+    function commitAiActions() {
+      let lastLotId = state.lots[0]?.id;
+      pendingAiActions.forEach(act => {
+        if (act.type === 'new_lot') {
+          const prod = state.products.find(p => p.id === act.productId) || state.products[0];
+          const newLot = {
+            id: uid('lot'), code: act.code || `LÔ #${state.lots.length+10}`,
+            productId: prod.id, cutDate: todayISO(), cutter: 'AI Nhập nhanh',
+            fabricId: '', fabricName: act.fabricName || 'Vải nhập nhanh', fabricSupplier: act.fabricSupplier || '',
+            fabricRolls: Number(act.fabricRolls) || 0, cutQty: Number(act.cutQty) || 0,
+            needsButton: !!prod.needsButton, assignments: [], buttonChecks: [], exportsToParents: [], houseStockOverride: null, note: ''
+          };
+          state.lots.unshift(newLot);
+          lastLotId = newLot.id;
+          logAudit(`AI tạo ${newLot.code} (${newLot.cutQty} bộ)`);
+        } else if (act.type === 'assign_tailor') {
+          const lot = state.lots.find(l => l.id === lastLotId) || state.lots[0];
+          if (lot) {
+            let t = state.tailors.find(x => smartMatch(x.name, act.tailorName));
+            if (!t && act.tailorName) {
+              t = { id: uid('t'), name: act.tailorName, phone: '', note: '' };
+              state.tailors.push(t);
+            }
+            lot.assignments.push({
+              id: uid('asg'), tailorId: t ? t.id : uid('t'), tailorName: t ? t.name : (act.tailorName || 'Thợ may'),
+              assignDate: todayISO(), qtyAssigned: Number(act.qtyAssigned) || 0,
+              accessoryStatus: act.accessoryDebtNote ? 'debt' : 'ok',
+              accessoryDebtNote: act.accessoryDebtNote || '', returns: []
+            });
+            logAudit(`AI giao ${lot.code} cho ${t ? t.name : act.tailorName}: ${act.qtyAssigned} bộ`);
+          }
+        } else if (act.type === 'new_po') {
+          const inv = state.inventory.find(i => smartMatch(i.name, act.itemName));
+          const rec = act.qtyReceived != null ? Number(act.qtyReceived) : null;
+          state.purchases.unshift({
+            id: uid('po'), date: todayISO(), buyer: act.buyer || 'Duy',
+            itemId: inv ? inv.id : '', itemName: inv ? inv.name : (act.itemName || 'Phụ liệu TP'),
+            supplier: inv ? inv.supplier : 'TP.HCM', unit: act.unit || (inv ? inv.unit : 'kg'),
+            qtyBought: Number(act.qtyBought) || 0, qtyReceived: rec,
+            totalCost: Number(act.totalCost) || 0,
+            status: rec == null ? 'pending' : (rec === Number(act.qtyBought) ? 'received' : 'mismatch'),
+            note: 'Nhập qua AI'
+          });
+          if (inv && rec != null) inv.stock = Math.round((inv.stock + rec) * 100) / 100;
+          logAudit(`AI ghi phiếu mua TP: ${act.qtyBought} ${act.unit||''} ${act.itemName||''}`);
+        }
+      });
+      aiPendingImageBase64 = null;
+      pendingAiActions = [];
+      saveState();
+      closeModal();
+      showToast('Đã lưu toàn bộ phiếu từ AI!', 'success');
+      switchTab('lots');
+    }
+
+    // AI Features 2, 3, 4: Audit, Forecast Purchase, Chat
+    async function runAiChatPrompt(userMsg) {
+      aiChatHistory.push({ role: 'user', text: userMsg });
+      renderCurrentTab();
+      const box = document.getElementById('aiChatBox');
+      if (box) box.scrollTop = box.scrollHeight;
+
+      const prompt = `Bạn là trợ lý quản lý và kiểm toán xưởng may gia công bằng tiếng Việt, nói ngắn gọn, sắc bén, thực tế (không dùng markdown rườm rà).
+Dữ liệu thật của xưởng hiện tại: ${buildWorkshopContextSummary()}
+Yêu cầu của chủ xưởng: ${userMsg}`;
+
+      try {
+        const reply = await callGeminiAI(prompt, null, false);
+        aiChatHistory.push({ role: 'ai', text: reply });
+      } catch (err) {
+        aiChatHistory.push({ role: 'ai', text: 'Không thể kết nối AI: ' + err.message });
+      }
+      renderCurrentTab();
+      const box2 = document.getElementById('aiChatBox');
+      if (box2) box2.scrollTop = box2.scrollHeight;
+    }
+
+    function runAiAudit() {
+      runAiChatPrompt('Hãy đóng vai kiểm toán viên xưởng may: soi toàn bộ các lô, chỉ đích danh thợ nào rớt bất thường hoặc có dấu hiệu lấy hàng sát ngưỡng, lô nào lệch số 4 khâu (cắt - thợ - làm nút Ba Duy - Ba Mẹ), lô nào ngâm quá hạn, và nhà cung cấp vải nào hay lỗi.');
+    }
+
+    function runAiForecastPurchase() {
+      runAiChatPrompt('Kiểm tra kho vải/phụ liệu đang sắp hết hoặc chị Phượng báo thiếu, cộng thêm các lô đang nợ phụ liệu, rồi lập danh sách cần mua gấp ở thành phố và soạn sẵn 1 tin nhắn ngắn gọn gửi Zalo cho Duy đi mua.');
+    }
+
+    function sendAiChatInput() {
+      const inp = document.getElementById('aiChatInput');
+      const val = (inp?.value || '').trim();
+      if (!val) return;
+      inp.value = '';
+      runAiChatPrompt(val);
+    }
+
+    // =========================================================================
+    // 11. KEYBOARD HIDE FOR BOTTOM NAV ON iOS & INIT
+    // =========================================================================
+    let blurTimer = null;
+    document.addEventListener('focusin', (e) => {
+      const tag = e.target.tagName;
+      const type = (e.target.type || '').toLowerCase();
+      if ((tag === 'INPUT' && type !== 'date' && type !== 'month') || tag === 'TEXTAREA') {
+        clearTimeout(blurTimer);
+        document.getElementById('bottomNav')?.classList.add('kb-hidden');
+      }
+    });
+    document.addEventListener('focusout', () => {
+      blurTimer = setTimeout(() => {
+        document.getElementById('bottomNav')?.classList.remove('kb-hidden');
+      }, 60);
+    });
+
+    function initApp() {
+      document.body.setAttribute('data-theme', currentTheme);
+      document.getElementById('rolePillBtn').textContent = getRoleObj().name;
+      checkVersionUpdate();
+      renderCurrentTab();
+      if (firebaseUrl) {
+        pullFromFirebase(true);
+      } else {
+        updateSyncUI('offline', 'Lưu máy • Chưa gắn Firebase');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
