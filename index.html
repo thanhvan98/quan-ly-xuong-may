@@ -535,8 +535,8 @@
     // =========================================================================
     // 1. CONSTANTS, VERSIONING & STORAGE KEYS (100% ISOLATED)
     // =========================================================================
-    const APP_VERSION = 'v1.0.2';
-    const APP_CHANGELOG = 'Sửa triệt để lỗi iPhone Home Screen bị tụt về bản cũ sau khi thoát app (ghi đè trực tiếp bộ nhớ đệm cho cả / và index.html).';
+    const APP_VERSION = 'v1.0.3';
+    const APP_CHANGELOG = 'Sửa triệt để lỗi đồng bộ Firebase khi xóa dữ liệu mẫu (mảng rỗng) và đảm bảo mọi máy mở lên đều tự động nhận đúng dữ liệu mới nhất theo thời gian thực.';
     const DEFAULT_FIREBASE_URL = 'https://xuongmay-9a517-default-rtdb.asia-southeast1.firebasedatabase.app';
     const STORAGE_KEY_DATA = 'xuongmay_pro_data_v1';
     const STORAGE_KEY_THEME = 'xuongmay_pro_theme_v1';
@@ -589,7 +589,7 @@
     function createDefaultData() {
       return {
         isSample: true,
-        updatedAt: Date.now(),
+        updatedAt: 0,
         settings: {
           maxDaysTailor: 10,
           maxDaysUncutAssign: 10,
@@ -931,11 +931,39 @@
       if (state.auditLogs.length > 150) state.auditLogs.length = 150;
     }
 
+    function normalizeState(raw) {
+      const def = createDefaultData();
+      const s = (raw && typeof raw === 'object') ? raw : {};
+      const toArr = (v) => Array.isArray(v) ? v : (v && typeof v === 'object' ? Object.values(v) : []);
+      const lots = toArr(s.lots).map(l => ({
+        ...l,
+        assignments: toArr(l.assignments).map(a => ({ ...a, returns: toArr(a.returns) })),
+        buttonChecks: toArr(l.buttonChecks),
+        exportsToParents: toArr(l.exportsToParents)
+      }));
+      const products = toArr(s.products).map(p => ({ ...p, accessories: toArr(p.accessories) }));
+      return {
+        isSample: Boolean(s.isSample),
+        updatedAt: typeof s.updatedAt === 'number' ? s.updatedAt : 0,
+        settings: { ...def.settings, ...(s.settings || {}) },
+        products,
+        tailors: toArr(s.tailors),
+        inventory: toArr(s.inventory),
+        purchases: toArr(s.purchases),
+        lots,
+        tailorAdvances: toArr(s.tailorAdvances),
+        parentPayments: toArr(s.parentPayments),
+        auditLogs: toArr(s.auditLogs)
+      };
+    }
+
+    let isPushingCloud = false;
+
     function saveState(skipCloud = false) {
       state.updatedAt = Date.now();
       safeSet(STORAGE_KEY_DATA, state);
       if (!skipCloud && firebaseUrl) {
-        scheduleFirebasePush();
+        pushToFirebase();
       }
     }
 
@@ -964,17 +992,13 @@
       txt.textContent = text;
     }
 
-    function scheduleFirebasePush() {
-      clearTimeout(syncTimer);
-      updateSyncUI('syncing', 'Đang đồng bộ Firebase...');
-      syncTimer = setTimeout(() => pushToFirebase(), 700);
-    }
-
     async function pushToFirebase() {
       if (!firebaseUrl) {
         updateSyncUI('offline', 'Lưu máy • Chưa gắn Firebase');
         return false;
       }
+      isPushingCloud = true;
+      updateSyncUI('syncing', 'Đang lưu lên Firebase...');
       try {
         const res = await fetch(`${firebaseUrl}/xuongmay_pro_v1.json`, {
           method: 'PUT',
@@ -987,6 +1011,8 @@
       } catch (err) {
         updateSyncUI('error', 'Lỗi đồng bộ Firebase');
         return false;
+      } finally {
+        isPushingCloud = false;
       }
     }
 
@@ -995,24 +1021,32 @@
         updateSyncUI('offline', 'Lưu máy • Chưa gắn Firebase');
         return false;
       }
-      updateSyncUI('syncing', 'Đang tải từ Firebase...');
+      if (isPushingCloud) return false;
+      if (!silent) updateSyncUI('syncing', 'Đang tải từ Firebase...');
       try {
-        const res = await fetch(`${firebaseUrl}/xuongmay_pro_v1.json`);
+        const res = await fetch(`${firebaseUrl}/xuongmay_pro_v1.json?t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        const cloudData = await res.json();
-        if (cloudData && typeof cloudData === 'object' && Array.isArray(cloudData.lots)) {
-          if (!state.updatedAt || (cloudData.updatedAt && cloudData.updatedAt > state.updatedAt) || !silent) {
+        const rawCloud = await res.json();
+        // Firebase RTDB strips empty arrays [], so check updatedAt / settings instead of Array.isArray(lots)!
+        if (rawCloud && typeof rawCloud === 'object' && typeof rawCloud.updatedAt === 'number') {
+          const cloudData = normalizeState(rawCloud);
+          const localTime = typeof state.updatedAt === 'number' ? state.updatedAt : 0;
+          if (cloudData.updatedAt > localTime || (!silent && cloudData.updatedAt >= localTime) || (state.isSample && !cloudData.isSample)) {
             state = cloudData;
             safeSet(STORAGE_KEY_DATA, state);
             renderCurrentTab();
+          } else if (localTime > cloudData.updatedAt && !state.isSample) {
+            await pushToFirebase();
           }
           updateSyncUI('ok', 'Firebase đã đồng bộ');
           if (!silent) showToast('Đã đồng bộ dữ liệu mới nhất từ Firebase!', 'success');
           return true;
         } else {
-          // Cloud empty -> push local up
+          // Cloud truly empty -> push local up only if not sample, or push initial structure
+          state.updatedAt = state.updatedAt || Date.now();
+          safeSet(STORAGE_KEY_DATA, state);
           const ok = await pushToFirebase();
-          if (ok && !silent) showToast('Đã đẩy dữ liệu lên Firebase mới!', 'success');
+          if (ok && !silent) showToast('Đã khởi tạo kho dữ liệu trên Firebase!', 'success');
           return ok;
         }
       } catch (err) {
@@ -3366,7 +3400,16 @@ Yêu cầu của chủ xưởng: ${userMsg}`;
       }
     });
 
-    window.addEventListener('DOMContentLoaded', initApp);
+    setInterval(() => {
+      if (document.visibilityState === 'visible' && firebaseUrl && !isPushingCloud) {
+        pullFromFirebase(true);
+      }
+    }, 15000);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      state = normalizeState(state);
+      initApp();
+    });
   </script>
 </body>
 </html>
